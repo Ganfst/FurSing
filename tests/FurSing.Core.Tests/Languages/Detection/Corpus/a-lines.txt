@@ -1,0 +1,255 @@
+es|Hoy me desperté pensando en ti
+es|No sé qué hacer con tanto silencio
+es|Y si el mundo se acaba mañana
+es|Quiero bailar contigo toda la noche
+es|Dime que no te vas a ir
+es|La luna se esconde detrás de la montaña
+es|Ella camina sola por la avenida
+es|Cuando llueve me acuerdo de tu voz
+es|Nunca te dije lo que sentía
+es|Corazón, no llores más
+es|Vamos a quemar la ciudad
+es|Por qué te fuiste sin decir nada
+es|Tengo el alma llena de cicatrices
+es|Eres mi razón para seguir
+es|Siempre estás en mi mente
+es|Baila conmigo bajo las estrellas
+es|Mañana será otro día
+es|Aquí estoy, esperando tu llamada
+es|Lo que siento no se puede explicar
+es|Mi gato duerme en el balcón
+es|Ay, ay, ay, qué dolor tan grande
+es|Sin ti no sé vivir
+es|Todos los caminos llevan a tu casa
+es|Ojalá pudieras verme ahora
+es|Dónde estás, mi amor
+es|La noche es larga y yo sin ti
+es|Cántame al oído una canción
+es|Se me olvidó cómo respirar
+es|Una flor en medio del desierto
+es|Pedro y María se fueron al mar
+en|I woke up thinking about you
+en|Don't know what to do with all this silence
+en|What if the world ends tomorrow
+en|I wanna dance with you all night long
+en|Tell me you're not gonna leave
+en|The moon is hiding behind the mountain
+en|She walks alone down the avenue
+en|When it rains I remember your voice
+en|I never told you how I felt
+en|Baby, don't cry anymore
+en|Let's burn this city down
+en|Why did you leave without a word
+en|My soul is full of scars
+en|You are my reason to keep going
+en|You're always on my mind
+en|Dance with me under the stars
+en|Tomorrow is another day
+en|I'm here waiting for your call
+en|What I feel can't be explained
+en|My cat sleeps on the balcony
+en|Oh oh oh, it hurts so bad
+en|I don't know how to live without you
+en|All roads lead to your door
+en|I wish you could see me now
+en|Where are you, my love
+en|The night is long and I'm alone
+en|Sing me a song in my ear
+en|I forgot how to breathe
+en|A flower in the middle of the desert
+en|Johnny and Mary ran to the sea
+pt|Hoje acordei pensando em você
+pt|Não sei o que fazer com tanto silêncio
+pt|E se o mundo acabar amanhã
+pt|Quero dançar contigo a noite inteira
+pt|Diz que você não vai embora
+pt|A lua se esconde atrás da montanha
+pt|Ela caminha sozinha pela avenida
+pt|Quando chove eu lembro da sua voz
+pt|Nunca te disse o que eu sentia
+pt|Coração, não chora mais
+pt|Vamos queimar a cidade
+pt|Por que você foi sem dizer nada
+pt|Tenho a alma cheia de cicatrizes
+pt|Você é a minha razão de seguir
+pt|Está sempre na minha cabeça
+pt|Dança comigo debaixo das estrelas
+pt|Amanhã vai ser outro dia
+pt|Estou aqui esperando sua ligação
+pt|O que eu sinto não dá pra explicar
+pt|Meu gato dorme na varanda
+pt|Ai, ai, ai, que dor tão grande
+pt|Sem você eu não sei viver
+pt|Todos os caminhos levam à sua casa
+pt|Tomara que você pudesse me ver agora
+pt|Onde você está, meu amor
+pt|A noite é longa e eu sem você
+pt|Canta no meu ouvido uma canção
+pt|Esqueci como é que se respira
+pt|Uma flor no meio do deserto
+pt|Pedro e Maria foram para o mar
+it|Oggi mi sono svegliato pensando a te
+it|Non so che fare con tanto silenzio
+it|E se il mondo finisse domani
+it|Voglio ballare con te tutta la notte
+it|Dimmi che non te ne vai
+it|La luna si nasconde dietro la montagna
+it|Lei cammina sola per il viale
+it|Quando piove mi ricordo la tua voce
+it|Non ti ho mai detto cosa provavo
+it|Cuore, non piangere più
+it|Bruciamo questa città
+it|Perché te ne sei andata senza dire niente
+it|Ho l'anima piena di cicatrici
+it|Sei la mia ragione per andare avanti
+it|Sei sempre nella mia mente
+it|Balla con me sotto le stelle
+it|Domani sarà un altro giorno
+it|Sono qui ad aspettare la tua chiamata
+it|Quello che sento non si può spiegare
+it|Il mio gatto dorme sul balcone
+it|Ahi, ahi, ahi, che dolore grande
+it|Senza di te non so vivere
+it|Tutte le strade portano a casa tua
+it|Magari potessi vedermi adesso
+it|Dove sei, amore mio
+it|La notte è lunga e io senza te
+it|Cantami all'orecchio una canzone
+it|Ho dimenticato come si respira
+it|Un fiore in mezzo al deserto
+it|Pietro e Maria sono andati al mare
+fr|Ce matin je me suis réveillé en pensant à toi
+fr|Je ne sais pas quoi faire de tout ce silence
+fr|Et si le monde finissait demain
+fr|Je veux danser avec toi toute la nuit
+fr|Dis-moi que tu ne pars pas
+fr|La lune se cache derrière la montagne
+fr|Elle marche seule sur l'avenue
+fr|Quand il pleut je me souviens de ta voix
+fr|Je ne t'ai jamais dit ce que je ressentais
+fr|Mon cœur, ne pleure plus
+fr|Brûlons cette ville
+fr|Pourquoi es-tu parti sans rien dire
+fr|J'ai l'âme pleine de cicatrices
+fr|Tu es ma raison d'avancer
+fr|Tu es toujours dans ma tête
+fr|Danse avec moi sous les étoiles
+fr|Demain sera un autre jour
+fr|Je suis ici à attendre ton appel
+fr|Ce que je ressens ne s'explique pas
+fr|Mon chat dort sur le balcon
+fr|Aïe, aïe, aïe, quelle grande douleur
+fr|Sans toi je ne sais pas vivre
+fr|Tous les chemins mènent chez toi
+fr|Si seulement tu pouvais me voir maintenant
+fr|Où es-tu, mon amour
+fr|La nuit est longue et je suis sans toi
+fr|Chante-moi à l'oreille une chanson
+fr|J'ai oublié comment respirer
+fr|Une fleur au milieu du désert
+fr|Pierre et Marie sont partis à la mer
+de|Heute bin ich aufgewacht und habe an dich gedacht
+de|Ich weiß nicht, was ich mit so viel Stille tun soll
+de|Und wenn die Welt morgen untergeht
+de|Ich will die ganze Nacht mit dir tanzen
+de|Sag mir, dass du nicht gehst
+de|Der Mond versteckt sich hinter dem Berg
+de|Sie geht allein die Straße entlang
+de|Wenn es regnet, erinnere ich mich an deine Stimme
+de|Ich habe dir nie gesagt, was ich fühlte
+de|Herz, weine nicht mehr
+de|Lass uns diese Stadt verbrennen
+de|Warum bist du ohne ein Wort gegangen
+de|Meine Seele ist voller Narben
+de|Du bist mein Grund weiterzumachen
+de|Du bist immer in meinen Gedanken
+de|Tanz mit mir unter den Sternen
+de|Morgen ist ein anderer Tag
+de|Ich bin hier und warte auf deinen Anruf
+de|Was ich fühle, lässt sich nicht erklären
+de|Meine Katze schläft auf dem Balkon
+de|Ach, ach, ach, was für ein großer Schmerz
+de|Ohne dich kann ich nicht leben
+de|Alle Wege führen zu deiner Tür
+de|Ich wünschte, du könntest mich jetzt sehen
+de|Wo bist du, meine Liebe
+de|Die Nacht ist lang und ich bin allein
+de|Sing mir ein Lied ins Ohr
+de|Ich habe vergessen zu atmen
+de|Eine Blume mitten in der Wüste
+de|Hans und Maria sind zum Meer gelaufen
+ja|今日もあなたのことを考えている
+ja|夜空に星が静かに光る
+ja|もう一度だけ会いたいよ
+ja|雨の街を一人で歩いた
+ja|君の声が遠くで聞こえる
+ja|明日はきっと晴れるよね
+ja|桜の花びらが風に舞う
+ja|心の奥でずっと待っている
+ja|さよならは言わないでおこう
+ja|海の向こうに夢がある
+ja|手をつないで走り出そう
+ja|窓の外は夕焼け空
+ja|忘れられない夏の日
+ja|私はここにいるよ
+ja|眠れない夜に歌を歌う
+ko|오늘도 너를 생각하며 눈을 떴어
+ko|밤하늘에 별이 조용히 빛나
+ko|한 번만 더 만나고 싶어
+ko|비 오는 거리를 혼자 걸었어
+ko|네 목소리가 멀리서 들려
+ko|내일은 분명 맑을 거야
+ko|벚꽃 잎이 바람에 날려
+ko|마음 깊은 곳에서 계속 기다려
+ko|안녕이라고는 말하지 않을게
+ko|바다 건너에 꿈이 있어
+ko|손을 잡고 달려가자
+ko|창밖은 노을빛 하늘
+ko|잊을 수 없는 여름날
+ko|나는 여기 있어
+ko|잠 못 드는 밤에 노래를 불러
+zh|今天我也在想着你
+zh|夜空中星星静静地闪烁
+zh|我只想再见你一次
+zh|我一个人走在下雨的街上
+zh|我听见你的声音在远方
+zh|明天一定会放晴的
+zh|樱花的花瓣随风飞舞
+zh|我在心底一直等着你
+zh|我们不说再见好吗
+zh|大海的那边有梦想
+zh|牵着手一起向前跑
+zh|窗外是金色的晚霞
+zh|难忘的夏天
+zh|我就在这里
+zh|睡不着的夜晚我唱着歌
+ru|Сегодня я проснулся и думал о тебе
+ru|В ночном небе тихо светят звёзды
+ru|Я хочу увидеть тебя ещё раз
+ru|Я шёл один по дождливой улице
+ru|Твой голос слышен где-то вдали
+ru|Завтра обязательно будет солнце
+ru|Лепестки вишни кружатся на ветру
+ru|Я жду тебя в глубине души
+ru|Давай не будем говорить прощай
+ru|За морем есть мечта
+ru|Держась за руки, побежим вперёд
+ru|За окном золотой закат
+ru|Лето, которое нельзя забыть
+ru|Я здесь, я рядом
+ru|В бессонную ночь я пою песню
+ar|أفكر فيك كل يوم
+ar|النجوم تلمع في سماء الليل
+ar|أريد أن أراك مرة أخرى
+he|אני חושב עליך כל יום
+he|הכוכבים זורחים בשמי הלילה
+he|אני רוצה לראות אותך שוב
+el|Σκέφτομαι εσένα κάθε μέρα
+el|Τα αστέρια λάμπουν στον νυχτερινό ουρανό
+el|Θέλω να σε δω ξανά
+th|ฉันคิดถึงเธอทุกวัน
+th|ดวงดาวส่องแสงบนท้องฟ้ายามค่ำคืน
+th|ฉันอยากเจอเธออีกครั้ง
+hi|मैं हर दिन तुम्हारे बारे में सोचता हूँ
+hi|रात के आसमान में तारे चमकते हैं
+hi|मैं तुम्हें फिर से देखना चाहता हूँ

@@ -1,0 +1,173 @@
+<Window x:Class="FurSing.App.Views.LyricsEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="clr-namespace:FurSing.App.Resources"
+        Title="{x:Static res:Strings.LyricsEditorTitle}"
+        Icon="pack://application:,,,/FurSing;component/Assets/FurSing.ico"
+        Width="640" Height="620"
+        MinWidth="460" MinHeight="380"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        AllowDrop="True"
+        PreviewDragOver="OnPreviewDragOver"
+        PreviewDrop="OnPreviewDrop"
+        FocusManager.FocusedElement="{Binding ElementName=LyricsBox}">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" MinHeight="32" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Margin="0,0,0,12"
+                   Text="{x:Static res:Strings.LyricsEditorHint}"
+                   TextWrapping="Wrap" />
+
+        <TextBox x:Name="LyricsBox"
+                 Grid.Row="1"
+                 AcceptsReturn="True"
+                 AutomationProperties.AutomationId="LyricsBox"
+                 FontSize="15"
+                 HorizontalScrollBarVisibility="Auto"
+                 Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}"
+                 TextWrapping="NoWrap"
+                 VerticalContentAlignment="Top"
+                 VerticalScrollBarVisibility="Auto" />
+
+        <TextBlock Grid.Row="2"
+                   Margin="0,8,0,0"
+                   Style="{StaticResource SecondaryText}"
+                   Text="{x:Static res:Strings.SpellingHint}" />
+
+        <WrapPanel Grid.Row="3" Margin="0,8,0,0">
+            <TextBlock Margin="0,0,8,4"
+                       VerticalAlignment="Center"
+                       Text="{x:Static res:Strings.LanguageLabel}" />
+            <ComboBox Margin="0,0,8,4"
+                      MinWidth="150"
+                      AutomationProperties.AutomationId="LanguageBox"
+                      DisplayMemberPath="Name"
+                      ItemsSource="{Binding Languages}"
+                      SelectedItem="{Binding SelectedLanguage}" />
+            <ItemsControl Margin="0,0,0,4"
+                          AutomationProperties.AutomationId="ExtraLanguageChips"
+                          IsTabStop="False"
+                          ItemsSource="{Binding ExtraLanguages}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="0,0,8,0"
+                                Padding="10,0,2,0"
+                                Background="{DynamicResource ControlFillColorDefaultBrush}"
+                                BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+                                BorderThickness="1"
+                                CornerRadius="4">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock VerticalAlignment="Center" Text="{Binding Name}" />
+                                <Button Margin="6,2,0,2"
+                                        Padding="6,4"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Command="{Binding DataContext.RemoveExtraLanguageCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                        CommandParameter="{Binding Code}"
+                                        Loaded="OnRemoveButtonLoaded">
+                                    <TextBlock FontSize="10"
+                                               Style="{StaticResource IconGlyph}"
+                                               Text="&#xE711;" />
+                                </Button>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Grid Margin="0,0,0,4">
+                <ComboBox x:Name="AddLanguageBox"
+                          MinWidth="190"
+                          AutomationProperties.AutomationId="AddLanguageBox"
+                          DisplayMemberPath="Name"
+                          IsEnabled="{Binding CanAddLanguage}"
+                          ItemsSource="{Binding AvailableExtraLanguages}"
+                          DropDownClosed="OnAddLanguageClosed"
+                          SelectionChanged="OnAddLanguageSelected"
+                          ToolTipService.ShowOnDisabled="True">
+                    <ComboBox.Style>
+                        <Style BasedOn="{StaticResource {x:Type ComboBox}}" TargetType="ComboBox">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding CanAddLanguage}" Value="False">
+                                    <Setter Property="ToolTip" Value="{x:Static res:Strings.LanguageLimit}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ComboBox.Style>
+                </ComboBox>
+                <TextBlock Margin="12,0,32,0"
+                           VerticalAlignment="Center"
+                           IsHitTestVisible="False"
+                           Style="{StaticResource SecondaryText}"
+                           Text="{x:Static res:Strings.AddLanguagePlaceholder}"
+                           TextTrimming="CharacterEllipsis"
+                           TextWrapping="NoWrap" />
+            </Grid>
+        </WrapPanel>
+
+        <StackPanel Grid.Row="4"
+                    Margin="0,4,0,0"
+                    Orientation="Horizontal"
+                    Visibility="{Binding HasSuggestion, Converter={StaticResource VisibleWhenTrue}}">
+            <TextBlock VerticalAlignment="Center"
+                       AutomationProperties.AutomationId="LanguageStatusText"
+                       Style="{StaticResource SecondaryText}"
+                       Text="{Binding SuggestionText}" />
+            <Button Margin="12,0,0,0"
+                    AutomationProperties.AutomationId="UseSuggestionButton"
+                    Style="{DynamicResource SecondaryButton}"
+                    Command="{Binding UseSuggestionCommand}"
+                    Content="{x:Static res:Strings.UseSuggestionButton}" />
+        </StackPanel>
+        <TextBlock Grid.Row="4"
+                   Margin="0,4,0,0"
+                   AutomationProperties.AutomationId="LanguageStatusText"
+                   Style="{StaticResource SecondaryText}"
+                   Text="{Binding LanguageStatus}"
+                   Visibility="{Binding HasLanguageStatus, Converter={StaticResource VisibleWhenTrue}}" />
+
+        <TextBlock Grid.Row="5"
+                   Margin="0,8,0,0"
+                   AutomationProperties.AutomationId="ScriptNoticeText"
+                   Style="{StaticResource SecondaryText}"
+                   Text="{Binding ScriptNoticeText}"
+                   Visibility="{Binding ShowScriptNotice, Converter={StaticResource VisibleWhenTrue}}" />
+        <TextBlock Grid.Row="6"
+                   Margin="0,8,0,0"
+                   AutomationProperties.AutomationId="SegmentationHintText"
+                   Style="{StaticResource SecondaryText}"
+                   Text="{Binding SegmentationHintText}"
+                   Visibility="{Binding ShowSegmentationHint, Converter={StaticResource VisibleWhenTrue}}" />
+
+        <DockPanel Grid.Row="7" Margin="0,10,0,0" LastChildFill="False">
+            <Button DockPanel.Dock="Right"
+                    MinWidth="96"
+                    AutomationProperties.AutomationId="CancelButton"
+                    Style="{DynamicResource SecondaryButton}"
+                    Content="{x:Static res:Strings.Cancel}"
+                    IsCancel="True" />
+            <Button DockPanel.Dock="Right"
+                    MinWidth="96" Margin="0,0,8,0"
+                    AutomationProperties.AutomationId="AcceptButton"
+                    Click="OnAccept"
+                    Content="{x:Static res:Strings.Accept}"
+                    IsDefault="True"
+                    Style="{DynamicResource PrimaryButton}" />
+        </DockPanel>
+    </Grid>
+</Window>

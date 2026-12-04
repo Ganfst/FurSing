@@ -1,0 +1,105 @@
+<Window x:Class="FurSing.App.Views.ExportWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="clr-namespace:FurSing.App.Resources"
+        Title="{x:Static res:Strings.ExportTitle}"
+        Icon="pack://application:,,,/FurSing;component/Assets/FurSing.ico"
+        Width="560"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        Closing="OnClosing">
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+    </Window.Resources>
+    <StackPanel Margin="20">
+        <TextBlock Margin="0,0,0,4" Text="{x:Static res:Strings.ExportResolutionLabel}" />
+        <ComboBox AutomationProperties.AutomationId="ExportResolutionBox"
+                  DisplayMemberPath="Label"
+                  IsEnabled="{Binding IsIdle}"
+                  ItemsSource="{Binding Resolutions}"
+                  SelectedItem="{Binding SelectedResolution}" />
+
+        <TextBlock Margin="0,12,0,4" Text="{x:Static res:Strings.ExportFpsLabel}" />
+        <ComboBox AutomationProperties.AutomationId="ExportFpsBox"
+                  IsEnabled="{Binding IsIdle}"
+                  ItemsSource="{Binding FpsOptions}"
+                  SelectedItem="{Binding SelectedFps}" />
+
+        <TextBlock Margin="0,12,0,4" Text="{x:Static res:Strings.ExportDestinationLabel}" />
+        <DockPanel>
+            <Button DockPanel.Dock="Right"
+                    Margin="8,0,0,0"
+                    MinWidth="96"
+                    AutomationProperties.AutomationId="ExportBrowseButton"
+                    Style="{DynamicResource SecondaryButton}"
+                    Command="{Binding ChooseOutputCommand}"
+                    Content="{x:Static res:Strings.ExportBrowse}" />
+            <TextBox AutomationProperties.AutomationId="ExportOutputBox"
+                     IsEnabled="{Binding IsIdle}"
+                     Text="{Binding OutputPath, UpdateSourceTrigger=PropertyChanged}" />
+        </DockPanel>
+
+        <StackPanel Margin="0,16,0,0"
+                    Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}">
+            <ProgressBar Height="8"
+                         AutomationProperties.AutomationId="ExportProgressBar"
+                         Maximum="1"
+                         Minimum="0"
+                         Value="{Binding Progress, Mode=OneWay}" />
+            <TextBlock Margin="0,4,0,0"
+                       HorizontalAlignment="Right"
+                       Text="{Binding ProgressText}" />
+        </StackPanel>
+
+        <TextBlock Margin="0,16,0,0"
+                   AutomationProperties.AutomationId="ExportResultText"
+                   Text="{Binding ResultText}"
+                   TextWrapping="Wrap" />
+
+        <StackPanel Margin="0,12,0,0"
+                    Visibility="{Binding HasDetails, Converter={StaticResource BoolToVisibility}}">
+            <TextBlock Margin="0,0,0,4" Text="{x:Static res:Strings.ExportDetailsLabel}" />
+            <TextBox MaxHeight="120"
+                     AutomationProperties.AutomationId="ExportDetailsBox"
+                     IsReadOnly="True"
+                     Text="{Binding Details, Mode=OneWay}"
+                     TextWrapping="Wrap"
+                     VerticalScrollBarVisibility="Auto" />
+        </StackPanel>
+
+        <DockPanel Margin="0,20,0,0" LastChildFill="False">
+            <Button DockPanel.Dock="Right"
+                    MinWidth="96"
+                    AutomationProperties.AutomationId="ExportCloseButton"
+                    Style="{DynamicResource SecondaryButton}"
+                    Click="OnCloseClick"
+                    Content="{x:Static res:Strings.ExportClose}" />
+            <Button DockPanel.Dock="Right"
+                    MinWidth="96"
+                    Margin="0,0,8,0"
+                    AutomationProperties.AutomationId="ExportCancelButton"
+                    Style="{DynamicResource SecondaryButton}"
+                    Command="{Binding CancelCommand}"
+                    Content="{x:Static res:Strings.ExportCancel}"
+                    Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}" />
+            <Button DockPanel.Dock="Right"
+                    MinWidth="96"
+                    Margin="0,0,8,0"
+                    AutomationProperties.AutomationId="ExportStartButton"
+                    Command="{Binding StartCommand}"
+                    Content="{x:Static res:Strings.ExportStart}"
+                    IsDefault="True"
+                    Style="{DynamicResource PrimaryButton}"
+                    Visibility="{Binding IsIdle, Converter={StaticResource BoolToVisibility}}" />
+            <Button DockPanel.Dock="Left"
+                    MinWidth="96"
+                    AutomationProperties.AutomationId="ExportOpenFolderButton"
+                    Style="{DynamicResource SecondaryButton}"
+                    Command="{Binding OpenFolderCommand}"
+                    Content="{x:Static res:Strings.ExportOpenFolder}"
+                    Visibility="{Binding IsCompleted, Converter={StaticResource BoolToVisibility}}" />
+        </DockPanel>
+    </StackPanel>
+</Window>

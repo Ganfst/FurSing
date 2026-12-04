@@ -1,0 +1,1604 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Accept" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
+  <data name="AudioDropHint" xml:space="preserve">
+    <value>Arrastra aquí un archivo de audio (MP3, WAV, M4A, AAC o FLAC) o elige uno.</value>
+  </data>
+  <data name="AudioFilesFilterName" xml:space="preserve">
+    <value>Archivos de audio</value>
+  </data>
+  <data name="AudioHeader" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="AudioLoadFailed" xml:space="preserve">
+    <value>No se pudo abrir «{0}» como audio. Puede que el archivo esté dañado o que su formato no sea el que indica la extensión.</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="ChooseAudio" xml:space="preserve">
+    <value>Elegir audio…</value>
+  </data>
+  <data name="ChooseAudioDialogTitle" xml:space="preserve">
+    <value>Elegir audio</value>
+  </data>
+  <data name="EditLyrics" xml:space="preserve">
+    <value>Editar letra…</value>
+  </data>
+  <data name="LanguageLabel" xml:space="preserve">
+    <value>Idioma de la letra:</value>
+  </data>
+  <data name="LoadingAudio" xml:space="preserve">
+    <value>Cargando audio…</value>
+  </data>
+  <data name="LyricsDropHint" xml:space="preserve">
+    <value>Arrastra aquí un archivo .txt o pulsa «Editar letra» para escribirla o pegarla.</value>
+  </data>
+  <data name="LyricsEditorHint" xml:space="preserve">
+    <value>Escribe o pega la letra, o arrastra un archivo .txt. Cada línea es una frase; deja una línea en blanco entre estrofas.</value>
+  </data>
+  <data name="LyricsEditorTitle" xml:space="preserve">
+    <value>Editar letra</value>
+  </data>
+  <data name="LyricsFileExpected" xml:space="preserve">
+    <value>«{0}» no es un archivo .txt.</value>
+  </data>
+  <data name="LyricsHeader" xml:space="preserve">
+    <value>Letra</value>
+  </data>
+  <data name="LyricsLoadFailed" xml:space="preserve">
+    <value>No se pudo leer «{0}». Comprueba que el archivo existe y que no está abierto en otro programa.</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pausar</value>
+  </data>
+  <data name="Play" xml:space="preserve">
+    <value>Reproducir</value>
+  </data>
+  <data name="PlaybackFailed" xml:space="preserve">
+    <value>No se pudo reproducir el audio. Comprueba que hay un dispositivo de salida de sonido conectado y vuelve a intentarlo.</value>
+  </data>
+  <data name="PlaybackPosition" xml:space="preserve">
+    <value>Posición de reproducción</value>
+  </data>
+  <data name="SpellingHint" xml:space="preserve">
+    <value>Revisa la ortografía antes de aceptar: FurSing no la corrige.</value>
+  </data>
+  <data name="UnsupportedFile" xml:space="preserve">
+    <value>«{0}» no es un tipo de archivo admitido. FurSing abre audio en MP3, WAV, M4A, AAC o FLAC, letras en .txt y proyectos .fursing.</value>
+  </data>
+  <data name="AppName" xml:space="preserve">
+    <value>FurSing</value>
+  </data>
+  <data name="UntitledProject" xml:space="preserve">
+    <value>Sin título</value>
+  </data>
+  <data name="TimelineHeader" xml:space="preserve">
+    <value>Línea de tiempo</value>
+  </data>
+  <data name="TimelineHint" xml:space="preserve">
+    <value>Arrastra una palabra para que entre antes o después; sus bordes ajustan dónde empieza y dónde termina, y la franja de arriba mueve la frase entera. Las flechas ← → afinan la palabra elegida. Ctrl + rueda acerca o aleja.</value>
+  </data>
+  <data name="TimelineEmptyHint" xml:space="preserve">
+    <value>Aquí aparecerá cada palabra sincronizada sobre la forma de onda del audio, para ajustar cuándo entra y cuánto dura.</value>
+  </data>
+  <data name="ZoomIn" xml:space="preserve">
+    <value>Acercar</value>
+  </data>
+  <data name="ZoomOut" xml:space="preserve">
+    <value>Alejar</value>
+  </data>
+  <data name="WindowTitleFormat" xml:space="preserve">
+    <value>{0}{1} - FurSing</value>
+  </data>
+  <data name="MenuFile" xml:space="preserve">
+    <value>_Archivo</value>
+  </data>
+  <data name="MenuNew" xml:space="preserve">
+    <value>_Nuevo</value>
+  </data>
+  <data name="MenuOpen" xml:space="preserve">
+    <value>_Abrir…</value>
+  </data>
+  <data name="MenuSave" xml:space="preserve">
+    <value>_Guardar</value>
+  </data>
+  <data name="MenuSaveAs" xml:space="preserve">
+    <value>Guardar _como…</value>
+  </data>
+  <data name="MenuExit" xml:space="preserve">
+    <value>_Salir</value>
+  </data>
+  <data name="ShortcutNew" xml:space="preserve">
+    <value>Ctrl+N</value>
+  </data>
+  <data name="ShortcutOpen" xml:space="preserve">
+    <value>Ctrl+O</value>
+  </data>
+  <data name="ShortcutSave" xml:space="preserve">
+    <value>Ctrl+S</value>
+  </data>
+  <data name="ShortcutSaveAs" xml:space="preserve">
+    <value>Ctrl+Mayús+S</value>
+  </data>
+  <data name="ShortcutExit" xml:space="preserve">
+    <value>Alt+F4</value>
+  </data>
+  <data name="ShortcutStartSync" xml:space="preserve">
+    <value>F5</value>
+  </data>
+  <data name="MenuSync" xml:space="preserve">
+    <value>_Sincronización</value>
+  </data>
+  <data name="MenuStartSync" xml:space="preserve">
+    <value>_Iniciar sincronización</value>
+  </data>
+  <data name="MenuClearSyncFrom" xml:space="preserve">
+    <value>Borrar las marcas _desde la posición actual</value>
+  </data>
+  <data name="MenuClearSync" xml:space="preserve">
+    <value>_Borrar todas las marcas</value>
+  </data>
+  <data name="SongHeader" xml:space="preserve">
+    <value>Canción</value>
+  </data>
+  <data name="TitleLabel" xml:space="preserve">
+    <value>Título</value>
+  </data>
+  <data name="ArtistLabel" xml:space="preserve">
+    <value>Artista</value>
+  </data>
+  <data name="AlbumLabel" xml:space="preserve">
+    <value>Álbum</value>
+  </data>
+  <data name="SyncHeader" xml:space="preserve">
+    <value>Sincronización</value>
+  </data>
+  <data name="StartSync" xml:space="preserve">
+    <value>Iniciar sincronización</value>
+  </data>
+  <data name="ResumeSync" xml:space="preserve">
+    <value>Reanudar sincronización</value>
+  </data>
+  <data name="StopSync" xml:space="preserve">
+    <value>Detener (Esc)</value>
+  </data>
+  <data name="ClearSync" xml:space="preserve">
+    <value>Borrar marcas…</value>
+  </data>
+  <data name="SyncSettingsHeader" xml:space="preserve">
+    <value>Ajustes avanzados de sincronización</value>
+  </data>
+  <data name="LatencyLabel" xml:space="preserve">
+    <value>Compensación de latencia (ms)</value>
+  </data>
+  <data name="LatencyHelp" xml:space="preserve">
+    <value>Se resta de cada marca. Auméntala si tus marcas quedan tarde, por ejemplo con auriculares Bluetooth. De 0 a 1000.</value>
+  </data>
+  <data name="PhraseCapLabel" xml:space="preserve">
+    <value>Duración máxima de la última palabra de cada frase (ms)</value>
+  </data>
+  <data name="PhraseCapHelp" xml:space="preserve">
+    <value>Si la frase siguiente tarda más en empezar, la última palabra termina pasado este tiempo. De 300 a 10000. Solo afecta a las marcas nuevas.</value>
+  </data>
+  <data name="SyncProgressFormat" xml:space="preserve">
+    <value>Palabras marcadas: {0} de {1}</value>
+  </data>
+  <data name="SyncHintNoAudio" xml:space="preserve">
+    <value>Carga un audio para poder sincronizar.</value>
+  </data>
+  <data name="SyncHintNoLyrics" xml:space="preserve">
+    <value>Añade la letra para poder sincronizar.</value>
+  </data>
+  <data name="SyncHintAllSynced" xml:space="preserve">
+    <value>Toda la letra está sincronizada. Reproduce el audio para revisarla.</value>
+  </data>
+  <data name="SyncHintFromCurrent" xml:space="preserve">
+    <value>Siguiente palabra: «{0}». La sincronización empezará en la posición actual ({1}).</value>
+  </data>
+  <data name="SyncHintFromPreRoll" xml:space="preserve">
+    <value>Siguiente palabra: «{0}». La sincronización retomará en {1}, poco antes de la última palabra marcada.</value>
+  </data>
+  <data name="SyncHintFromStart" xml:space="preserve">
+    <value>Siguiente palabra: «{0}». La sincronización empezará desde el principio del audio.</value>
+  </data>
+  <data name="SyncHintNoRoom" xml:space="preserve">
+    <value>No hay hueco para marcar «{0}»: las palabras vecinas están demasiado juntas. Borra las marcas desde ese punto para rehacer el tramo.</value>
+  </data>
+  <data name="SyncHintPastAudioEnd" xml:space="preserve">
+    <value>Las palabras que faltan quedarían después del final del audio. Comprueba que el audio cargado es el de esta canción.</value>
+  </data>
+  <data name="StatusReady" xml:space="preserve">
+    <value>Listo.</value>
+  </data>
+  <data name="StatusSyncing" xml:space="preserve">
+    <value>Sincronizando: pulsa Espacio justo cuando empiece «{0}». Retroceso deshace la última marca y Esc detiene.</value>
+  </data>
+  <data name="StatusSyncStopped" xml:space="preserve">
+    <value>Sincronización detenida. Palabras marcadas: {0} de {1}.</value>
+  </data>
+  <data name="StatusSyncCompleted" xml:space="preserve">
+    <value>Sincronización completa. Palabras marcadas: {0}.</value>
+  </data>
+  <data name="StatusReachedMarkedWord" xml:space="preserve">
+    <value>Sincronización detenida: el audio llegó a una palabra que ya estaba marcada. Vuelve a iniciarla para repetir el tramo.</value>
+  </data>
+  <data name="StatusAudioEnded" xml:space="preserve">
+    <value>El audio terminó. Palabras sin marcar: {0}.</value>
+  </data>
+  <data name="StatusFocusLost" xml:space="preserve">
+    <value>Sincronización detenida porque la ventana dejó de estar activa. Palabras marcadas: {0} de {1}.</value>
+  </data>
+  <data name="StatusMarkTooEarly" xml:space="preserve">
+    <value>Marca ignorada: demasiado pronto después de «{0}». Sigue con «{1}».</value>
+  </data>
+  <data name="StatusMarkTooLate" xml:space="preserve">
+    <value>Marca ignorada: «{0}» tiene que empezar antes que la siguiente palabra ya marcada.</value>
+  </data>
+  <data name="StatusMarkPastEnd" xml:space="preserve">
+    <value>Marca ignorada: está demasiado cerca del final del audio.</value>
+  </data>
+  <data name="StatusMarkUndone" xml:space="preserve">
+    <value>Marca de «{0}» deshecha.</value>
+  </data>
+  <data name="StatusNothingToUndo" xml:space="preserve">
+    <value>No hay marcas anteriores que deshacer.</value>
+  </data>
+  <data name="StatusCleared" xml:space="preserve">
+    <value>Sincronización borrada.</value>
+  </data>
+  <data name="StatusClearedFrom" xml:space="preserve">
+    <value>Sincronización borrada desde «{0}». Palabras afectadas: {1}.</value>
+  </data>
+  <data name="StatusNothingToClear" xml:space="preserve">
+    <value>No hay palabras sincronizadas a partir de la posición actual.</value>
+  </data>
+  <data name="StatusNewProject" xml:space="preserve">
+    <value>Proyecto nuevo.</value>
+  </data>
+  <data name="StatusSaved" xml:space="preserve">
+    <value>Proyecto guardado.</value>
+  </data>
+  <data name="StatusOpened" xml:space="preserve">
+    <value>Proyecto abierto: «{0}».</value>
+  </data>
+  <data name="StatusOpenedRepaired" xml:space="preserve">
+    <value>Proyecto abierto: «{0}». Palabras con tiempos incoherentes corregidos: {1}.</value>
+  </data>
+  <data name="StatusLyricsUpdated" xml:space="preserve">
+    <value>Letra actualizada. Palabras sin sincronizar: {0}.</value>
+  </data>
+  <data name="StatusSettingsSaveFailed" xml:space="preserve">
+    <value>No se pudieron guardar los ajustes; se usarán solo durante esta sesión.</value>
+  </data>
+  <data name="ConfirmClearSync" xml:space="preserve">
+    <value>¿Quieres borrar la sincronización de toda la letra?
+
+Palabras sincronizadas: {0}. La letra y el audio se conservan. Esta acción no se puede deshacer.</value>
+  </data>
+  <data name="ConfirmClearSyncFrom" xml:space="preserve">
+    <value>¿Quieres borrar la sincronización desde «{0}» hasta el final?
+
+Palabras afectadas: {1}. La letra y el audio se conservan. Esta acción no se puede deshacer.</value>
+  </data>
+  <data name="ConfirmLyricsLoseTimings" xml:space="preserve">
+    <value>Con este cambio, algunas palabras perderán su sincronización y habrá que volver a marcarlas.
+
+Palabras afectadas: {0}. El resto de los tiempos se conserva.
+
+¿Quieres aplicar el cambio?</value>
+  </data>
+  <data name="ConfirmReplaceAudio" xml:space="preserve">
+    <value>La letra tiene palabras sincronizadas con el audio actual ({0}). Si el nuevo archivo es otra grabación, los tiempos no coincidirán.
+
+¿Quieres cambiar el audio?</value>
+  </data>
+  <data name="SaveChangesPrompt" xml:space="preserve">
+    <value>¿Quieres guardar los cambios de «{0}»?
+
+Si no los guardas, se perderán.</value>
+  </data>
+  <data name="OpenProjectDialogTitle" xml:space="preserve">
+    <value>Abrir proyecto</value>
+  </data>
+  <data name="SaveProjectDialogTitle" xml:space="preserve">
+    <value>Guardar proyecto</value>
+  </data>
+  <data name="ProjectFilesFilterName" xml:space="preserve">
+    <value>Proyectos de FurSing</value>
+  </data>
+  <data name="ProjectInvalidJson" xml:space="preserve">
+    <value>«{0}» no es un proyecto de FurSing: el archivo no contiene datos válidos o está dañado.</value>
+  </data>
+  <data name="ProjectInvalidVersion" xml:space="preserve">
+    <value>«{0}» no parece un proyecto de FurSing: no indica la versión del formato.</value>
+  </data>
+  <data name="ProjectUnsupportedVersion" xml:space="preserve">
+    <value>«{0}» se creó con una versión más reciente de FurSing. Actualiza FurSing para poder abrirlo.</value>
+  </data>
+  <data name="ProjectInvalidContent" xml:space="preserve">
+    <value>«{0}» tiene un contenido que FurSing no puede interpretar. Puede que el archivo esté dañado o que se haya editado a mano.</value>
+  </data>
+  <data name="ProjectReadFailed" xml:space="preserve">
+    <value>No se pudo leer «{0}». Comprueba que el archivo existe y que no está abierto en otro programa.</value>
+  </data>
+  <data name="ProjectSaveFailed" xml:space="preserve">
+    <value>No se pudo guardar el proyecto en «{0}». Comprueba que tienes permiso de escritura en esa carpeta y que hay espacio en el disco.</value>
+  </data>
+  <data name="RecoverPrompt" xml:space="preserve">
+    <value>FurSing no se cerró bien la última vez y quedó una copia de seguridad de «{0}» (guardada el {1}).
+
+¿Quieres recuperarla? Si eliges No, la copia se borra.</value>
+  </data>
+  <data name="StatusRecovered" xml:space="preserve">
+    <value>Proyecto recuperado de la copia de seguridad. Guárdalo para conservarlo.</value>
+  </data>
+  <data name="RecentMissing" xml:space="preserve">
+    <value>No se encuentra «{0}». Se quita de la lista de recientes.</value>
+  </data>
+  <data name="AudioMissingPrompt" xml:space="preserve">
+    <value>No se encuentra el audio «{0}» del proyecto.
+
+¿Quieres localizarlo ahora?</value>
+  </data>
+  <data name="AudioUndecodablePrompt" xml:space="preserve">
+    <value>No se pudo abrir el audio «{0}» del proyecto. Puede que el archivo esté dañado.
+
+¿Quieres elegir otro archivo?</value>
+  </data>
+  <data name="LocateAudioDialogTitle" xml:space="preserve">
+    <value>Localizar «{0}»</value>
+  </data>
+  <data name="AudioMissingHint" xml:space="preserve">
+    <value>No se encontró «{0}». Elige el archivo de audio para poder reproducir y sincronizar.</value>
+  </data>
+  <data name="AudioDurationMismatch" xml:space="preserve">
+    <value>El audio elegido dura {0}, pero el proyecto se sincronizó con un audio de {1}. Si no es la misma grabación, los tiempos no coincidirán.</value>
+  </data>
+  <data name="SongTab" xml:space="preserve">
+    <value>Canción</value>
+  </data>
+  <data name="StyleTab" xml:space="preserve">
+    <value>Estilo</value>
+  </data>
+  <data name="PreviewHeader" xml:space="preserve">
+    <value>Vista previa</value>
+  </data>
+  <data name="FontLabel" xml:space="preserve">
+    <value>Fuente</value>
+  </data>
+  <data name="FontSizeLabel" xml:space="preserve">
+    <value>Tamaño</value>
+  </data>
+  <data name="TextColorLabel" xml:space="preserve">
+    <value>Color del texto</value>
+  </data>
+  <data name="HighlightColorLabel" xml:space="preserve">
+    <value>Color de resaltado</value>
+  </data>
+  <data name="LineSpacingLabel" xml:space="preserve">
+    <value>Interlineado</value>
+  </data>
+  <data name="AlignmentLabel" xml:space="preserve">
+    <value>Alineación</value>
+  </data>
+  <data name="AlignLeft" xml:space="preserve">
+    <value>Izquierda</value>
+  </data>
+  <data name="AlignCenter" xml:space="preserve">
+    <value>Centro</value>
+  </data>
+  <data name="AlignRight" xml:space="preserve">
+    <value>Derecha</value>
+  </data>
+  <data name="LinesToDisplayLabel" xml:space="preserve">
+    <value>Líneas visibles</value>
+  </data>
+  <data name="BackgroundLabel" xml:space="preserve">
+    <value>Fondo</value>
+  </data>
+  <data name="BackgroundDefault" xml:space="preserve">
+    <value>Fondo predeterminado</value>
+  </data>
+  <data name="ChooseBackground" xml:space="preserve">
+    <value>Elegir imagen…</value>
+  </data>
+  <data name="ClearBackground" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="ChooseBackgroundDialogTitle" xml:space="preserve">
+    <value>Elegir imagen de fondo</value>
+  </data>
+  <data name="ImageFilesFilterName" xml:space="preserve">
+    <value>Imágenes</value>
+  </data>
+  <data name="BackgroundLoadFailed" xml:space="preserve">
+    <value>No se pudo abrir la imagen «{0}». Comprueba que es un archivo JPG o PNG válido.</value>
+  </data>
+  <data name="StatusBackgroundMissing" xml:space="preserve">
+    <value>No se encontró la imagen de fondo «{0}»; se usa el fondo predeterminado.</value>
+  </data>
+  <data name="StatusBackgroundSet" xml:space="preserve">
+    <value>Fondo cambiado: «{0}».</value>
+  </data>
+  <data name="StatusBackgroundCleared" xml:space="preserve">
+    <value>Fondo predeterminado restaurado.</value>
+  </data>
+  <data name="PreviewHint" xml:space="preserve">
+    <value>Así se verá el video. Reproduce o mueve la posición para ver la letra.</value>
+  </data>
+  <data name="ColorHexHint" xml:space="preserve">
+    <value>Color en formato #RRGGBB.</value>
+  </data>
+  <data name="MenuExport" xml:space="preserve">
+    <value>_Exportar video…</value>
+  </data>
+  <data name="ShortcutExport" xml:space="preserve">
+    <value>Ctrl+E</value>
+  </data>
+  <data name="ExportTitle" xml:space="preserve">
+    <value>Exportar video</value>
+  </data>
+  <data name="ExportResolutionLabel" xml:space="preserve">
+    <value>Resolución</value>
+  </data>
+  <data name="ExportFpsLabel" xml:space="preserve">
+    <value>Fotogramas por segundo</value>
+  </data>
+  <data name="ExportDestinationLabel" xml:space="preserve">
+    <value>Destino</value>
+  </data>
+  <data name="ExportBrowse" xml:space="preserve">
+    <value>Examinar…</value>
+  </data>
+  <data name="ExportStart" xml:space="preserve">
+    <value>Exportar</value>
+  </data>
+  <data name="ExportCancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="ExportClose" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="ExportOpenFolder" xml:space="preserve">
+    <value>Abrir carpeta</value>
+  </data>
+  <data name="ExportProgressFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="ExportRunning" xml:space="preserve">
+    <value>Generando el video…</value>
+  </data>
+  <data name="ExportCompleted" xml:space="preserve">
+    <value>Video exportado: «{0}».</value>
+  </data>
+  <data name="ExportCancelled" xml:space="preserve">
+    <value>Exportación cancelada.</value>
+  </data>
+  <data name="ExportFailed" xml:space="preserve">
+    <value>No se pudo exportar el video. FFmpeg devolvió un error.</value>
+  </data>
+  <data name="ExportDestinationFailed" xml:space="preserve">
+    <value>No se pudo usar el destino elegido. Comprueba que la carpeta existe y que tienes permiso para escribir en ella.</value>
+  </data>
+  <data name="ExportSameAsAudio" xml:space="preserve">
+    <value>El destino no puede ser el propio archivo de audio. Elige otro nombre para el video.</value>
+  </data>
+  <data name="ExportDetailsLabel" xml:space="preserve">
+    <value>Detalles técnicos</value>
+  </data>
+  <data name="ExportFfmpegMissing" xml:space="preserve">
+    <value>FurSing necesita FFmpeg para exportar el video y no lo ha encontrado. Instala FFmpeg (por ejemplo con «winget install Gyan.FFmpeg») o copia ffmpeg.exe en una carpeta «ffmpeg» junto a FurSing, y vuelve a intentarlo.</value>
+  </data>
+  <data name="ExportUnsyncedWarning" xml:space="preserve">
+    <value>Hay palabras sin sincronizar: {0}. En el video aparecerán sin resaltarse.
+
+¿Quieres exportar de todos modos?</value>
+  </data>
+  <data name="ExportConfirmCancel" xml:space="preserve">
+    <value>La exportación está en marcha. ¿Quieres cancelarla?</value>
+  </data>
+  <data name="ExportSaveDialogTitle" xml:space="preserve">
+    <value>Guardar video</value>
+  </data>
+  <data name="VideoFilesFilterName" xml:space="preserve">
+    <value>Video MP4</value>
+  </data>
+  <data name="StatusExported" xml:space="preserve">
+    <value>Video exportado: «{0}».</value>
+  </data>
+  <data name="JumpListRecentCategory" xml:space="preserve">
+    <value>Recientes</value>
+  </data>
+  <data name="MenuOpenRecent" xml:space="preserve">
+    <value>Abrir _recientes</value>
+  </data>
+  <data name="WelcomeTagline" xml:space="preserve">
+    <value>Crea videos de karaoke: carga una canción, marca cada palabra al ritmo y exporta el video.</value>
+  </data>
+  <data name="WelcomeNew" xml:space="preserve">
+    <value>Nuevo proyecto</value>
+  </data>
+  <data name="WelcomeOpen" xml:space="preserve">
+    <value>Abrir proyecto…</value>
+  </data>
+  <data name="WelcomeRecentHeader" xml:space="preserve">
+    <value>Recientes</value>
+  </data>
+  <data name="WelcomeNoRecents" xml:space="preserve">
+    <value>Aquí aparecerán tus proyectos recientes.</value>
+  </data>
+  <data name="WelcomeDropHint" xml:space="preserve">
+    <value>También puedes arrastrar a la ventana un audio, una letra en .txt o un proyecto .fursing.</value>
+  </data>
+  <data name="MenuHelp" xml:space="preserve">
+    <value>A_yuda</value>
+  </data>
+  <data name="MenuShowGuide" xml:space="preserve">
+    <value>_Guía de inicio</value>
+  </data>
+  <data name="MenuToggleHints" xml:space="preserve">
+    <value>Mostrar _sugerencias</value>
+  </data>
+  <data name="GuideStepAudio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="GuideStepLyrics" xml:space="preserve">
+    <value>Letra</value>
+  </data>
+  <data name="GuideStepSync" xml:space="preserve">
+    <value>Sincronizar</value>
+  </data>
+  <data name="GuideStepAdjust" xml:space="preserve">
+    <value>Ajustar</value>
+  </data>
+  <data name="GuideStepExport" xml:space="preserve">
+    <value>Exportar</value>
+  </data>
+  <data name="GuideStepAudioTitle" xml:space="preserve">
+    <value>Elige el audio</value>
+  </data>
+  <data name="GuideStepAudioDescription" xml:space="preserve">
+    <value>Carga la canción en MP3, WAV, M4A, AAC o FLAC.</value>
+  </data>
+  <data name="GuideStepLyricsTitle" xml:space="preserve">
+    <value>Pega la letra</value>
+  </data>
+  <data name="GuideStepLyricsDescription" xml:space="preserve">
+    <value>Una línea por frase; una línea en blanco separa las estrofas.</value>
+  </data>
+  <data name="GuideStepSyncTitle" xml:space="preserve">
+    <value>Sincroniza con Espacio</value>
+  </data>
+  <data name="GuideStepSyncDescription" xml:space="preserve">
+    <value>Escucha la canción y pulsa Espacio justo cuando empiece cada palabra.</value>
+  </data>
+  <data name="GuideStepAdjustTitle" xml:space="preserve">
+    <value>Ajusta en la línea de tiempo</value>
+  </data>
+  <data name="GuideStepAdjustDescription" xml:space="preserve">
+    <value>Arrastra una palabra para que entre antes o después.</value>
+  </data>
+  <data name="GuideStepExportTitle" xml:space="preserve">
+    <value>Exporta el video</value>
+  </data>
+  <data name="GuideStepExportDescription" xml:space="preserve">
+    <value>Obtén un MP4 con la letra que se ilumina al ritmo.</value>
+  </data>
+  <data name="GuideOverlayHeader" xml:space="preserve">
+    <value>Cómo hacer un karaoke</value>
+  </data>
+  <data name="GuideClose" xml:space="preserve">
+    <value>Entendido</value>
+  </data>
+  <data name="WelcomeGuideHeader" xml:space="preserve">
+    <value>Así se hace un karaoke en cinco pasos</value>
+  </data>
+  <data name="WelcomeStart" xml:space="preserve">
+    <value>Empezar con un audio…</value>
+  </data>
+  <data name="GuideHintNeedAudio" xml:space="preserve">
+    <value>Elige el audio de tu canción o arrástralo a esta ventana.</value>
+  </data>
+  <data name="GuideHintLoadingAudio" xml:space="preserve">
+    <value>Cargando el audio…</value>
+  </data>
+  <data name="GuideHintAudioMissing" xml:space="preserve">
+    <value>No se encuentra el audio de este proyecto. Elige el archivo otra vez.</value>
+  </data>
+  <data name="GuideHintNeedLyrics" xml:space="preserve">
+    <value>Escribe o pega la letra, una línea por frase. También puedes arrastrar un archivo .txt.</value>
+  </data>
+  <data name="GuideHintReadyToSync" xml:space="preserve">
+    <value>Pulsa «Iniciar sincronización» (F5). Con la canción sonando, pulsa Espacio justo cuando empiece cada palabra.</value>
+  </data>
+  <data name="GuideHintSyncPartialOne" xml:space="preserve">
+    <value>Falta 1 palabra por marcar. Pulsa «Reanudar sincronización» (F5) para seguir donde lo dejaste.</value>
+  </data>
+  <data name="GuideHintSyncPartialMany" xml:space="preserve">
+    <value>Faltan {0} palabras por marcar. Pulsa «Reanudar sincronización» (F5) para seguir donde lo dejaste.</value>
+  </data>
+  <data name="GuideHintReview" xml:space="preserve">
+    <value>Reproduce para revisar. Si una palabra entra antes o después de tiempo, arrástrala en la línea de tiempo. Cuando te guste, exporta el video.</value>
+  </data>
+  <data name="GuideHintExported" xml:space="preserve">
+    <value>¡Listo! El video está exportado. Puedes seguir ajustando y volver a exportar.</value>
+  </data>
+  <data name="ChooseAudioChange" xml:space="preserve">
+    <value>Cambiar audio…</value>
+  </data>
+  <data name="EditLyricsWrite" xml:space="preserve">
+    <value>Escribir letra…</value>
+  </data>
+  <data name="ExportVideoButton" xml:space="preserve">
+    <value>Exportar video…</value>
+  </data>
+  <data name="ClearMarks" xml:space="preserve">
+    <value>Borrar marcas…</value>
+  </data>
+  <data name="SongDataHeader" xml:space="preserve">
+    <value>Datos de la canción (opcional)</value>
+  </data>
+  <data name="BackgroundHeader" xml:space="preserve">
+    <value>Fondo</value>
+  </data>
+  <data name="TimelineHintShort" xml:space="preserve">
+    <value>Arrastra las palabras para ajustar cuándo entran.</value>
+  </data>
+  <data name="TimelineEmptyNotSynced" xml:space="preserve">
+    <value>Sincroniza la letra para ver aquí cada palabra y ajustarla.</value>
+  </data>
+  <data name="LyricsEmptyTitle" xml:space="preserve">
+    <value>Todavía no hay letra.</value>
+  </data>
+  <data name="LyricsEmptyDrop" xml:space="preserve">
+    <value>Escríbela o pégala con «Editar letra» en el módulo Letra, o arrastra aquí un archivo .txt.</value>
+  </data>
+  <data name="ChooseAudioTip" xml:space="preserve">
+    <value>Carga la canción en MP3, WAV, M4A, AAC o FLAC. También puedes arrastrarla a la ventana.</value>
+  </data>
+  <data name="EditLyricsTip" xml:space="preserve">
+    <value>Escribe o pega la letra: una línea por frase y una línea en blanco entre estrofas.</value>
+  </data>
+  <data name="StartSyncTip" xml:space="preserve">
+    <value>Reproduce la canción para marcar cada palabra con la barra espaciadora (F5).</value>
+  </data>
+  <data name="StopSyncTip" xml:space="preserve">
+    <value>Detiene la sincronización; lo marcado se conserva (Esc).</value>
+  </data>
+  <data name="ClearMarksTip" xml:space="preserve">
+    <value>Borra las marcas de toda la letra o desde la posición actual.</value>
+  </data>
+  <data name="ExportTip" xml:space="preserve">
+    <value>Crea el video MP4 del karaoke (Ctrl+E).</value>
+  </data>
+  <data name="ChooseBackgroundTip" xml:space="preserve">
+    <value>Usa una imagen como fondo del video.</value>
+  </data>
+  <data name="ClearBackgroundTip" xml:space="preserve">
+    <value>Vuelve al fondo predeterminado.</value>
+  </data>
+  <data name="AddLanguagePlaceholder" xml:space="preserve">
+    <value>Añadir otro idioma…</value>
+  </data>
+  <data name="RemoveLanguageTooltip" xml:space="preserve">
+    <value>Quitar {0}</value>
+  </data>
+  <data name="LanguageLimit" xml:space="preserve">
+    <value>Una canción admite hasta 3 idiomas.</value>
+  </data>
+  <data name="LanguageAutoDetected" xml:space="preserve">
+    <value>Detectado automáticamente: {0}.</value>
+  </data>
+  <data name="LanguageNotConfident" xml:space="preserve">
+    <value>No se pudo detectar el idioma con seguridad. Elige el de la letra.</value>
+  </data>
+  <data name="LanguageSuggestionText" xml:space="preserve">
+    <value>Parece estar en {0}.</value>
+  </data>
+  <data name="LanguageSuggestionPossible" xml:space="preserve">
+    <value>Quizá esté en {0}. Hay poco texto para estar seguro.</value>
+  </data>
+  <data name="UseSuggestionButton" xml:space="preserve">
+    <value>Usar</value>
+  </data>
+  <data name="LanguageOther" xml:space="preserve">
+    <value>Otro idioma ({0})</value>
+  </data>
+  <data name="ScriptNoticeRtl" xml:space="preserve">
+    <value>El árabe y el hebreo se escriben de derecha a izquierda y con letras enlazadas, y el video todavía no los dibuja así: la letra se verá mal.</value>
+  </data>
+  <data name="ScriptNoticeComplex" xml:space="preserve">
+    <value>Este alfabeto necesita composición de signos que el video todavía no hace: algunos pueden verse mal colocados.</value>
+  </data>
+  <data name="SegmentationHint" xml:space="preserve">
+    <value>Este idioma se escribe sin espacios, así que cada línea se sincroniza como una sola palabra. Si quieres marcarla por partes, separa las palabras con espacios.</value>
+  </data>
+  <data name="Language_es" xml:space="preserve">
+    <value>Español</value>
+  </data>
+  <data name="Language_en" xml:space="preserve">
+    <value>Inglés</value>
+  </data>
+  <data name="Language_de" xml:space="preserve">
+    <value>Alemán</value>
+  </data>
+  <data name="Language_ar" xml:space="preserve">
+    <value>Árabe</value>
+  </data>
+  <data name="Language_ca" xml:space="preserve">
+    <value>Catalán</value>
+  </data>
+  <data name="Language_zh" xml:space="preserve">
+    <value>Chino</value>
+  </data>
+  <data name="Language_ko" xml:space="preserve">
+    <value>Coreano</value>
+  </data>
+  <data name="Language_fr" xml:space="preserve">
+    <value>Francés</value>
+  </data>
+  <data name="Language_el" xml:space="preserve">
+    <value>Griego</value>
+  </data>
+  <data name="Language_he" xml:space="preserve">
+    <value>Hebreo</value>
+  </data>
+  <data name="Language_hi" xml:space="preserve">
+    <value>Hindi</value>
+  </data>
+  <data name="Language_id" xml:space="preserve">
+    <value>Indonesio</value>
+  </data>
+  <data name="Language_it" xml:space="preserve">
+    <value>Italiano</value>
+  </data>
+  <data name="Language_ja" xml:space="preserve">
+    <value>Japonés</value>
+  </data>
+  <data name="Language_nl" xml:space="preserve">
+    <value>Neerlandés</value>
+  </data>
+  <data name="Language_pl" xml:space="preserve">
+    <value>Polaco</value>
+  </data>
+  <data name="Language_pt" xml:space="preserve">
+    <value>Portugués</value>
+  </data>
+  <data name="Language_ro" xml:space="preserve">
+    <value>Rumano</value>
+  </data>
+  <data name="Language_ru" xml:space="preserve">
+    <value>Ruso</value>
+  </data>
+  <data name="Language_sv" xml:space="preserve">
+    <value>Sueco</value>
+  </data>
+  <data name="Language_th" xml:space="preserve">
+    <value>Tailandés</value>
+  </data>
+  <data name="Language_tr" xml:space="preserve">
+    <value>Turco</value>
+  </data>
+  <data name="Language_uk" xml:space="preserve">
+    <value>Ucraniano</value>
+  </data>
+  <data name="Language_vi" xml:space="preserve">
+    <value>Vietnamita</value>
+  </data>
+  <data name="NavSong" xml:space="preserve">
+    <value>Canción</value>
+  </data>
+  <data name="NavLyrics" xml:space="preserve">
+    <value>Letra</value>
+  </data>
+  <data name="NavSync" xml:space="preserve">
+    <value>Sincronía</value>
+  </data>
+  <data name="NavStyle" xml:space="preserve">
+    <value>Estilo</value>
+  </data>
+  <data name="NavScene" xml:space="preserve">
+    <value>Escena</value>
+  </data>
+  <data name="NavExport" xml:space="preserve">
+    <value>Exportar</value>
+  </data>
+  <data name="NavSettings" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="MenuSettings" xml:space="preserve">
+    <value>Ajustes…</value>
+  </data>
+  <data name="GuideCaptionFormat" xml:space="preserve">
+    <value>PASO {0} DE 5</value>
+  </data>
+  <data name="GuideCaptionDone" xml:space="preserve">
+    <value>LISTO</value>
+  </data>
+  <data name="StylePageText" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+  <data name="StylePageColor" xml:space="preserve">
+    <value>Color</value>
+  </data>
+  <data name="StylePageEffects" xml:space="preserve">
+    <value>Efectos</value>
+  </data>
+  <data name="StylePagePosition" xml:space="preserve">
+    <value>Posición</value>
+  </data>
+  <data name="ScenePageCover" xml:space="preserve">
+    <value>Portada</value>
+  </data>
+  <data name="ScenePageTransitions" xml:space="preserve">
+    <value>Transiciones</value>
+  </data>
+  <data name="ScenePageBackground" xml:space="preserve">
+    <value>Fondo</value>
+  </data>
+  <data name="VerticalTop" xml:space="preserve">
+    <value>Arriba</value>
+  </data>
+  <data name="VerticalMiddle" xml:space="preserve">
+    <value>Centro</value>
+  </data>
+  <data name="VerticalBottom" xml:space="preserve">
+    <value>Abajo</value>
+  </data>
+  <data name="TransitionNone" xml:space="preserve">
+    <value>Corte</value>
+  </data>
+  <data name="TransitionFade" xml:space="preserve">
+    <value>Fundido</value>
+  </data>
+  <data name="TransitionSlideUp" xml:space="preserve">
+    <value>Subir</value>
+  </data>
+  <data name="TransitionSlideDown" xml:space="preserve">
+    <value>Bajar</value>
+  </data>
+  <data name="TransitionZoom" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="WordEffectWipe" xml:space="preserve">
+    <value>Barrido</value>
+  </data>
+  <data name="WordEffectInstant" xml:space="preserve">
+    <value>Instantáneo</value>
+  </data>
+  <data name="WordEffectFade" xml:space="preserve">
+    <value>Fundido</value>
+  </data>
+  <data name="WordEffectPop" xml:space="preserve">
+    <value>Salto</value>
+  </data>
+  <data name="WordEffectUnderline" xml:space="preserve">
+    <value>Subrayado</value>
+  </data>
+  <data name="WordEffectSameAsProject" xml:space="preserve">
+    <value>Igual que el proyecto</value>
+  </data>
+  <data name="ThemeSystem" xml:space="preserve">
+    <value>Sistema</value>
+  </data>
+  <data name="ThemeLight" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="ThemeDark" xml:space="preserve">
+    <value>Oscuro</value>
+  </data>
+  <data name="IconViolet" xml:space="preserve">
+    <value>Violeta</value>
+  </data>
+  <data name="IconMidnight" xml:space="preserve">
+    <value>Medianoche</value>
+  </data>
+  <data name="IconEmber" xml:space="preserve">
+    <value>Brasa</value>
+  </data>
+  <data name="IconGraphite" xml:space="preserve">
+    <value>Grafito</value>
+  </data>
+  <data name="IconAurora" xml:space="preserve">
+    <value>Aurora</value>
+  </data>
+  <data name="IconLight" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="ShortcutSettings" xml:space="preserve">
+    <value>Ctrl+,</value>
+  </data>
+  <data name="BrandTagline" xml:space="preserve">
+    <value>Haz que cada palabra suene a tiempo</value>
+  </data>
+  <data name="CommonSoon" xml:space="preserve">
+    <value>Próximamente</value>
+  </data>
+  <data name="ImportSubtitles" xml:space="preserve">
+    <value>Importar subtítulos</value>
+  </data>
+  <data name="ImportChooseFile" xml:space="preserve">
+    <value>Elegir archivo…</value>
+  </data>
+  <data name="TranscribeAudio" xml:space="preserve">
+    <value>Transcribir audio</value>
+  </data>
+  <data name="TranscribeFast" xml:space="preserve">
+    <value>Rápida</value>
+  </data>
+  <data name="TranscribeBalanced" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="TranscribePrecise" xml:space="preserve">
+    <value>Fiel</value>
+  </data>
+  <data name="TranscribeSong" xml:space="preserve">
+    <value>Esta canción</value>
+  </data>
+  <data name="TranscribeFolder" xml:space="preserve">
+    <value>Una carpeta…</value>
+  </data>
+  <data name="ExportSummary" xml:space="preserve">
+    <value>Resumen</value>
+  </data>
+  <data name="StyleBoldLabel" xml:space="preserve">
+    <value>Negrita</value>
+  </data>
+  <data name="StyleItalicLabel" xml:space="preserve">
+    <value>Cursiva</value>
+  </data>
+  <data name="StyleUpperLabel" xml:space="preserve">
+    <value>Mayúsculas</value>
+  </data>
+  <data name="LetterSpacingLabel" xml:space="preserve">
+    <value>Letras (%)</value>
+  </data>
+  <data name="LetterSpacingTip" xml:space="preserve">
+    <value>Espaciado de letras, en % del tamaño de la letra</value>
+  </data>
+  <data name="WordSpacingLabel" xml:space="preserve">
+    <value>Palabras (%)</value>
+  </data>
+  <data name="WordSpacingTip" xml:space="preserve">
+    <value>Espaciado de palabras, en % del espacio normal</value>
+  </data>
+  <data name="OutlineColorLabel" xml:space="preserve">
+    <value>Color del borde</value>
+  </data>
+  <data name="OutlineWidthLabel" xml:space="preserve">
+    <value>Grosor</value>
+  </data>
+  <data name="OutlineWidthTip" xml:space="preserve">
+    <value>Grosor del borde, en % del tamaño de la letra</value>
+  </data>
+  <data name="OutlineOpacityLabel" xml:space="preserve">
+    <value>Opacidad</value>
+  </data>
+  <data name="OutlineOpacityTip" xml:space="preserve">
+    <value>Opacidad del borde, en %</value>
+  </data>
+  <data name="ShadowColorLabel" xml:space="preserve">
+    <value>Color de la sombra</value>
+  </data>
+  <data name="ShadowOffsetLabel" xml:space="preserve">
+    <value>Distancia</value>
+  </data>
+  <data name="ShadowOffsetTip" xml:space="preserve">
+    <value>Distancia de la sombra, en % del tamaño de la letra (0 = sin sombra)</value>
+  </data>
+  <data name="ShadowBlurLabel" xml:space="preserve">
+    <value>Desenfoque</value>
+  </data>
+  <data name="ShadowBlurTip" xml:space="preserve">
+    <value>Desenfoque de la sombra, en % del tamaño de la letra</value>
+  </data>
+  <data name="ShadowOpacityLabel" xml:space="preserve">
+    <value>Opacidad de la sombra (%)</value>
+  </data>
+  <data name="ShadowOpacityTip" xml:space="preserve">
+    <value>Opacidad de la sombra, en %</value>
+  </data>
+  <data name="VerticalPositionLabel" xml:space="preserve">
+    <value>Posición vertical</value>
+  </data>
+  <data name="VerticalMarginLabel" xml:space="preserve">
+    <value>Margen (%)</value>
+  </data>
+  <data name="VerticalMarginTip" xml:space="preserve">
+    <value>Distancia al borde de arriba o de abajo, en % del alto</value>
+  </data>
+  <data name="TitleCardOnLabel" xml:space="preserve">
+    <value>Mostrar portada al inicio</value>
+  </data>
+  <data name="TitleCardArtistLabel" xml:space="preserve">
+    <value>Mostrar el artista</value>
+  </data>
+  <data name="TitleCardAlbumLabel" xml:space="preserve">
+    <value>Mostrar el álbum</value>
+  </data>
+  <data name="TitleCardSecondsLabel" xml:space="preserve">
+    <value>Duración de la portada (s)</value>
+  </data>
+  <data name="PageInLabel" xml:space="preserve">
+    <value>Entrada de página</value>
+  </data>
+  <data name="PageOutLabel" xml:space="preserve">
+    <value>Salida de página</value>
+  </data>
+  <data name="TransitionMsLabel" xml:space="preserve">
+    <value>Duración (ms)</value>
+  </data>
+  <data name="WordEffectLabel" xml:space="preserve">
+    <value>Efecto de las palabras</value>
+  </data>
+  <data name="SceneTransitionsNote" xml:space="preserve">
+    <value>Valen para todo el proyecto. Para una sola palabra, elígela en la línea de tiempo.</value>
+  </data>
+  <data name="SelectedWordFormat" xml:space="preserve">
+    <value>Palabra: {0}</value>
+  </data>
+  <data name="SelectedWordEffectLabel" xml:space="preserve">
+    <value>Efecto</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Ajustes</value>
+  </data>
+  <data name="SettingsSectionAppearance" xml:space="preserve">
+    <value>Apariencia</value>
+  </data>
+  <data name="SettingsSectionSync" xml:space="preserve">
+    <value>Sincronía</value>
+  </data>
+  <data name="SettingsSectionHelp" xml:space="preserve">
+    <value>Ayudas</value>
+  </data>
+  <data name="SettingsIconLabel" xml:space="preserve">
+    <value>Icono de la aplicación</value>
+  </data>
+  <data name="SettingsThemeLabel" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="SettingsAccentNote" xml:space="preserve">
+    <value>FurSing usa su propio color de acento.</value>
+  </data>
+  <data name="SettingsExeIconNote" xml:space="preserve">
+    <value>El icono del archivo .exe no cambia.</value>
+  </data>
+  <data name="SettingsSuggestionsLabel" xml:space="preserve">
+    <value>Mostrar sugerencias</value>
+  </data>
+  <data name="SettingsShowGuide" xml:space="preserve">
+    <value>Mostrar la guía de nuevo</value>
+  </data>
+  <data name="SettingsClose" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="PreviewQualityOriginal" xml:space="preserve">
+    <value>Original</value>
+  </data>
+  <data name="PreviewQualityHalf" xml:space="preserve">
+    <value>Mitad</value>
+  </data>
+  <data name="PreviewQualityQuarter" xml:space="preserve">
+    <value>Cuarto</value>
+  </data>
+  <data name="PreviewFps15" xml:space="preserve">
+    <value>15 fps</value>
+  </data>
+  <data name="PreviewFps24" xml:space="preserve">
+    <value>24 fps</value>
+  </data>
+  <data name="PreviewFps30" xml:space="preserve">
+    <value>30 fps</value>
+  </data>
+  <data name="PreviewFps60" xml:space="preserve">
+    <value>60 fps</value>
+  </data>
+  <data name="BackgroundModeDefault" xml:space="preserve">
+    <value>Degradado</value>
+  </data>
+  <data name="BackgroundModeImage" xml:space="preserve">
+    <value>Imagen</value>
+  </data>
+  <data name="BackgroundModeSlideshow" xml:space="preserve">
+    <value>Varias imágenes</value>
+  </data>
+  <data name="BackgroundModeVideo" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="BackgroundImagesNone" xml:space="preserve">
+    <value>Sin imágenes</value>
+  </data>
+  <data name="BackgroundImagesOne" xml:space="preserve">
+    <value>1 imagen</value>
+  </data>
+  <data name="BackgroundImagesMany" xml:space="preserve">
+    <value>{0} imágenes</value>
+  </data>
+  <data name="BackgroundVideoNone" xml:space="preserve">
+    <value>Sin video</value>
+  </data>
+  <data name="ChooseBackgroundImagesDialogTitle" xml:space="preserve">
+    <value>Añadir imágenes de fondo</value>
+  </data>
+  <data name="ChooseBackgroundVideoDialogTitle" xml:space="preserve">
+    <value>Elegir video de fondo</value>
+  </data>
+  <data name="BackgroundVideoFilesFilterName" xml:space="preserve">
+    <value>Videos</value>
+  </data>
+  <data name="AllFilesFilterName" xml:space="preserve">
+    <value>Todos los archivos</value>
+  </data>
+  <data name="StatusBackgroundImagesAdded" xml:space="preserve">
+    <value>Se añadieron {0} imágenes al fondo.</value>
+  </data>
+  <data name="StatusBackgroundImagesLeftOut" xml:space="preserve">
+    <value>Se añadieron {0} imágenes al fondo; {1} se quedaron fuera (máximo {2}).</value>
+  </data>
+  <data name="StatusBackgroundImagesNothingNew" xml:space="preserve">
+    <value>Esas imágenes ya estaban en el fondo.</value>
+  </data>
+  <data name="StatusBackgroundImagesCleared" xml:space="preserve">
+    <value>Se quitaron las imágenes del fondo.</value>
+  </data>
+  <data name="StatusBackgroundVideoSet" xml:space="preserve">
+    <value>Video de fondo: {0}.</value>
+  </data>
+  <data name="StatusBackgroundVideoCleared" xml:space="preserve">
+    <value>Se quitó el video de fondo.</value>
+  </data>
+  <data name="StatusBackgroundFilesMissing" xml:space="preserve">
+    <value>No se encontraron archivos del fondo: {0}; se usa el fondo predeterminado.</value>
+  </data>
+  <data name="BackgroundNoticeMissing" xml:space="preserve">
+    <value>No se encuentra: {0}.</value>
+  </data>
+  <data name="BackgroundNoticeFfmpeg" xml:space="preserve">
+    <value>Para usar un video de fondo hace falta FFmpeg, y no se encuentra.</value>
+  </data>
+  <data name="ExportBackgroundMissing" xml:space="preserve">
+    <value>No se encuentra el fondo ({0}). El video se exportará con el fondo predeterminado. ¿Continuar?</value>
+  </data>
+  <data name="ImportSubtitlesDialogTitle" xml:space="preserve">
+    <value>Importar subtítulos</value>
+  </data>
+  <data name="SubtitleFilesFilterName" xml:space="preserve">
+    <value>Subtítulos y letras</value>
+  </data>
+  <data name="MenuImportSubtitles" xml:space="preserve">
+    <value>Importar subtítulos…</value>
+  </data>
+  <data name="ConfirmImportSubtitles" xml:space="preserve">
+    <value>Importar reemplaza la letra actual. ¿Continuar?</value>
+  </data>
+  <data name="ConfirmImportSubtitlesTimings" xml:space="preserve">
+    <value>Importar reemplaza la letra actual y sus tiempos. ¿Continuar?</value>
+  </data>
+  <data name="ImportSubtitlesUnreadable" xml:space="preserve">
+    <value>No se encontró ninguna línea de letra en «{0}». El proyecto no ha cambiado.</value>
+  </data>
+  <data name="StatusSubtitlesImported" xml:space="preserve">
+    <value>«{0}» importado: {1} líneas, {2} palabras con tiempos.</value>
+  </data>
+  <data name="StatusSubtitlesSkipped" xml:space="preserve">
+    <value>«{0}» importado: {1} líneas, {2} palabras con tiempos. No se pudieron leer {3} entradas.</value>
+  </data>
+  <data name="ImportSubtitlesButton" xml:space="preserve">
+    <value>Importar…</value>
+  </data>
+  <data name="ImportSubtitlesTip" xml:space="preserve">
+    <value>Lee un archivo de subtítulos o de letra y lo usa como letra del proyecto.</value>
+  </data>
+  <data name="ImportSubtitlesCaption" xml:space="preserve">
+    <value>SRT, VTT, ASS, LRC o texto. Si el archivo trae tiempos, la letra queda sincronizada.</value>
+  </data>
+  <data name="PreviewQualityTip" xml:space="preserve">
+    <value>Calidad de la vista previa: Original, Mitad o Cuarto de la resolución. No cambia el video exportado.</value>
+  </data>
+  <data name="PreviewFpsTip" xml:space="preserve">
+    <value>Fotogramas por segundo de la vista previa. No cambia el video exportado.</value>
+  </data>
+  <data name="BackgroundTypeLabel" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="BackgroundTypeTip" xml:space="preserve">
+    <value>Elige qué hay detrás de la letra: el degradado, una imagen, varias imágenes o un video.</value>
+  </data>
+  <data name="BackgroundImagesListName" xml:space="preserve">
+    <value>Imágenes del fondo</value>
+  </data>
+  <data name="BackgroundImageMissingTip" xml:space="preserve">
+    <value>No se encuentra el archivo.</value>
+  </data>
+  <data name="BackgroundImageUpTip" xml:space="preserve">
+    <value>Subir la imagen</value>
+  </data>
+  <data name="BackgroundImageDownTip" xml:space="preserve">
+    <value>Bajar la imagen</value>
+  </data>
+  <data name="BackgroundImageRemoveTip" xml:space="preserve">
+    <value>Quitar la imagen</value>
+  </data>
+  <data name="AddBackgroundImages" xml:space="preserve">
+    <value>Añadir imágenes…</value>
+  </data>
+  <data name="AddBackgroundImagesTip" xml:space="preserve">
+    <value>Añade una o varias imágenes al final de la lista.</value>
+  </data>
+  <data name="ClearBackgroundImages" xml:space="preserve">
+    <value>Quitar todas</value>
+  </data>
+  <data name="ClearBackgroundImagesTip" xml:space="preserve">
+    <value>Vacía la lista de imágenes.</value>
+  </data>
+  <data name="SlideSecondsLabel" xml:space="preserve">
+    <value>Cada imagen (segundos)</value>
+  </data>
+  <data name="SlideTransitionLabel" xml:space="preserve">
+    <value>Fundido (milisegundos)</value>
+  </data>
+  <data name="ChooseBackgroundVideo" xml:space="preserve">
+    <value>Elegir video…</value>
+  </data>
+  <data name="ChooseBackgroundVideoTip" xml:space="preserve">
+    <value>Usa un video como fondo; se repite en bucle.</value>
+  </data>
+  <data name="ClearBackgroundVideoTip" xml:space="preserve">
+    <value>Quita el video del fondo.</value>
+  </data>
+  <data name="BackgroundVideoCaption" xml:space="preserve">
+    <value>Se repite en bucle; su sonido no se usa.</value>
+  </data>
+  <data name="BackgroundDimLabel" xml:space="preserve">
+    <value>Oscurecer (%)</value>
+  </data>
+  <data name="BackgroundReactiveLabel" xml:space="preserve">
+    <value>Reaccionar a la música</value>
+  </data>
+  <data name="BackgroundReactiveTip" xml:space="preserve">
+    <value>El fondo late con el volumen de la canción.</value>
+  </data>
+  <data name="ReactiveStrengthLabel" xml:space="preserve">
+    <value>Intensidad (%)</value>
+  </data>
+  <data name="TranscribeLanguageAuto" xml:space="preserve">
+    <value>Detectar idioma</value>
+  </data>
+  <data name="TranscribeSizeMegabytes" xml:space="preserve">
+    <value>{0} MB</value>
+  </data>
+  <data name="TranscribeSizeGigabytes" xml:space="preserve">
+    <value>{0} GB</value>
+  </data>
+  <data name="TranscribeStatusPreparing" xml:space="preserve">
+    <value>Preparando el audio…</value>
+  </data>
+  <data name="TranscribeStatusRecognising" xml:space="preserve">
+    <value>Reconociendo… {0} % · {1}</value>
+  </data>
+  <data name="TranscribeStatusReading" xml:space="preserve">
+    <value>Leyendo el resultado…</value>
+  </data>
+  <data name="TranscribeStatusWaiting" xml:space="preserve">
+    <value>Esperando su turno…</value>
+  </data>
+  <data name="TranscribeStatusDownloadingEngine" xml:space="preserve">
+    <value>Descargando el programa de transcripción… {0} % ({1} de {2})</value>
+  </data>
+  <data name="TranscribeStatusDownloadingModel" xml:space="preserve">
+    <value>Descargando el modelo… {0} % ({1} de {2})</value>
+  </data>
+  <data name="TranscribeStatusDownloadStarting" xml:space="preserve">
+    <value>Descargando… conectando</value>
+  </data>
+  <data name="TranscribeStatusReady" xml:space="preserve">
+    <value>Transcripción lista: {0} frases, {1} palabras. Es un borrador: revisa la letra y ajusta los tiempos.</value>
+  </data>
+  <data name="TranscribePendingSummary" xml:space="preserve">
+    <value>Transcripción lista: {0} frases, {1} palabras</value>
+  </data>
+  <data name="TranscribeStatusCancelled" xml:space="preserve">
+    <value>Transcripción cancelada.</value>
+  </data>
+  <data name="TranscribeStatusSongChanged" xml:space="preserve">
+    <value>Transcripción cancelada porque cambió la canción.</value>
+  </data>
+  <data name="TranscribeStatusDownloadCancelled" xml:space="preserve">
+    <value>Descarga cancelada. Lo descargado se conserva para continuar la próxima vez.</value>
+  </data>
+  <data name="TranscribeStatusFailed" xml:space="preserve">
+    <value>La transcripción no se pudo completar.</value>
+  </data>
+  <data name="TranscribeStatusNoWords" xml:space="preserve">
+    <value>No se reconoció ninguna palabra.</value>
+  </data>
+  <data name="TranscribeNoWordsMessage" xml:space="preserve">
+    <value>No se reconoció ninguna palabra. Puede que la canción sea instrumental o que el nivel elegido no haya logrado distinguir la letra; prueba con un nivel más fiel.</value>
+  </data>
+  <data name="TranscribeRuntimeHint" xml:space="preserve">
+    <value>Instálalo con «Comprobar requisitos», en la carpeta de FurSing.</value>
+  </data>
+  <data name="TranscribeRuntimeMissing" xml:space="preserve">
+    <value>El motor de transcripción necesita Microsoft Visual C++ 2015–2022 (x64) y no está instalado en este equipo. {0}</value>
+  </data>
+  <data name="TranscribeRuntimeInstalled" xml:space="preserve">
+    <value>Instalado</value>
+  </data>
+  <data name="TranscribeRuntimeNotFound" xml:space="preserve">
+    <value>No encontrado</value>
+  </data>
+  <data name="TranscribeDownloadQuestion" xml:space="preserve">
+    <value>Para transcribir hace falta descargar:
+{0}
+
+Se descarga desde {1} y se guarda en {2}. Solo se hace una vez. ¿Descargar ahora?</value>
+  </data>
+  <data name="TranscribeDownloadEngineItem" xml:space="preserve">
+    <value>• El programa de transcripción ({0})</value>
+  </data>
+  <data name="TranscribeDownloadModelItem" xml:space="preserve">
+    <value>• El modelo «{0}» ({1})</value>
+  </data>
+  <data name="TranscribeErrorEngineMissing" xml:space="preserve">
+    <value>No se encontró el programa de transcripción. Vuelve a intentarlo para descargarlo.</value>
+  </data>
+  <data name="TranscribeErrorModelMissing" xml:space="preserve">
+    <value>No se encontró el modelo del nivel elegido. Vuelve a intentarlo para descargarlo.</value>
+  </data>
+  <data name="TranscribeErrorAudioUnreadable" xml:space="preserve">
+    <value>No se pudo leer el audio «{0}». Comprueba que el archivo no esté dañado.</value>
+  </data>
+  <data name="TranscribeErrorEngineFailed" xml:space="preserve">
+    <value>El programa de transcripción falló y no devolvió ninguna letra.</value>
+  </data>
+  <data name="TranscribeErrorNoResult" xml:space="preserve">
+    <value>El programa de transcripción terminó sin dar un resultado.</value>
+  </data>
+  <data name="TranscribeErrorSaveFailed" xml:space="preserve">
+    <value>No se pudo guardar el proyecto junto al audio.</value>
+  </data>
+  <data name="TranscribeDownloadFailed" xml:space="preserve">
+    <value>No se pudo completar la descarga. {0} Lo descargado se conserva para continuar la próxima vez.</value>
+  </data>
+  <data name="TranscribeDownloadReasonHttp" xml:space="preserve">
+    <value>El servidor no respondió como se esperaba.</value>
+  </data>
+  <data name="TranscribeDownloadReasonNetwork" xml:space="preserve">
+    <value>La conexión falló o se interrumpió.</value>
+  </data>
+  <data name="TranscribeDownloadReasonCorrupt" xml:space="preserve">
+    <value>El archivo descargado no es el esperado y se descartó.</value>
+  </data>
+  <data name="TranscribeDownloadReasonArchive" xml:space="preserve">
+    <value>El paquete descargado está dañado.</value>
+  </data>
+  <data name="TranscribeDownloadReasonDisk" xml:space="preserve">
+    <value>No se pudo escribir en el disco; comprueba que haya espacio.</value>
+  </data>
+  <data name="TranscribeDownloadReasonBusy" xml:space="preserve">
+    <value>Ese archivo ya se está descargando.</value>
+  </data>
+  <data name="TranscribeFolderDialogTitle" xml:space="preserve">
+    <value>Elige la carpeta con las canciones</value>
+  </data>
+  <data name="TranscribeFolderEmpty" xml:space="preserve">
+    <value>No hay audios en esa carpeta.</value>
+  </data>
+  <data name="TranscribeFolderNothing" xml:space="preserve">
+    <value>No hay canciones que transcribir en esa carpeta. Audios encontrados: {0}; con proyecto: {1}.</value>
+  </data>
+  <data name="TranscribeFolderListFailed" xml:space="preserve">
+    <value>No se pudo leer la carpeta «{0}».</value>
+  </data>
+  <data name="TranscribeSongsOne" xml:space="preserve">
+    <value>1 canción</value>
+  </data>
+  <data name="TranscribeSongsMany" xml:space="preserve">
+    <value>{0} canciones</value>
+  </data>
+  <data name="TranscribeFolderQuestion" xml:space="preserve">
+    <value>Se van a transcribir {0} con el nivel «{1}».{2}
+
+Se hace en segundo plano, una canción cada vez, y el proyecto de cada una se guarda junto a su audio como «nombre.fursing».{3}
+
+¿Empezar?</value>
+  </data>
+  <data name="TranscribeFolderQuestionSkipped" xml:space="preserve">
+    <value>
+Se omiten {0} porque ya tienen proyecto.</value>
+  </data>
+  <data name="TranscribeFolderQuestionDownload" xml:space="preserve">
+    <value>
+
+Antes hay que descargar:
+{0}
+Se descarga desde {1} y se guarda en {2}. Solo se hace una vez.</value>
+  </data>
+  <data name="TranscribeBatchProgress" xml:space="preserve">
+    <value>Carpeta: {0} de {1} · «{2}» {3} %</value>
+  </data>
+  <data name="TranscribeBatchProgressStart" xml:space="preserve">
+    <value>Carpeta: {0} de {1} · «{2}»</value>
+  </data>
+  <data name="TranscribeBatchDone" xml:space="preserve">
+    <value>Carpeta terminada: {0} transcritas, {1} omitidas, {2} con error</value>
+  </data>
+  <data name="TranscribeBatchCancelled" xml:space="preserve">
+    <value>Carpeta cancelada: {0} transcritas, {1} omitidas, {2} con error</value>
+  </data>
+  <data name="TranscribeBatchStopped" xml:space="preserve">
+    <value>Se detuvo la transcripción de la carpeta. {0}</value>
+  </data>
+  <data name="TranscribeItemPending" xml:space="preserve">
+    <value>En espera</value>
+  </data>
+  <data name="TranscribeItemWorking" xml:space="preserve">
+    <value>Transcribiendo…</value>
+  </data>
+  <data name="TranscribeItemWorkingPercent" xml:space="preserve">
+    <value>Transcribiendo… {0} %</value>
+  </data>
+  <data name="TranscribeItemDone" xml:space="preserve">
+    <value>Transcrita</value>
+  </data>
+  <data name="TranscribeItemDoneNoWords" xml:space="preserve">
+    <value>Sin letra reconocida: proyecto guardado sin letra</value>
+  </data>
+  <data name="TranscribeItemSkippedExists" xml:space="preserve">
+    <value>Omitida: ya tiene proyecto</value>
+  </data>
+  <data name="TranscribeItemSkippedDuplicate" xml:space="preserve">
+    <value>Omitida: otro audio con el mismo nombre</value>
+  </data>
+  <data name="TranscribeItemFailed" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="TranscribeItemCancelled" xml:space="preserve">
+    <value>Cancelada</value>
+  </data>
+  <data name="TranscribeLeaveConfirm" xml:space="preserve">
+    <value>Hay una transcripción en curso. Si sales se cancela; las canciones ya terminadas conservan su proyecto. ¿Salir?</value>
+  </data>
+  <data name="TranscribeBarWorking" xml:space="preserve">
+    <value>Transcribiendo…</value>
+  </data>
+  <data name="TranscribeBarBatch" xml:space="preserve">
+    <value>Transcribiendo {0} de {1}</value>
+  </data>
+  <data name="TranscribeBarDownloading" xml:space="preserve">
+    <value>Descargando {0} %</value>
+  </data>
+  <data name="TranscribeModelInstalled" xml:space="preserve">
+    <value>Descargado</value>
+  </data>
+  <data name="TranscribeModelMissing" xml:space="preserve">
+    <value>Sin descargar</value>
+  </data>
+  <data name="TranscribeDeleteConfirm" xml:space="preserve">
+    <value>¿Borrar el modelo «{0}» ({1})? Para usarlo otra vez habrá que descargarlo de nuevo.</value>
+  </data>
+  <data name="TranscribeDeleteFailed" xml:space="preserve">
+    <value>No se pudo borrar el modelo «{0}».</value>
+  </data>
+  <data name="TranscribeDeleteInUse" xml:space="preserve">
+    <value>El modelo «{0}» está en uso; espera a que termine.</value>
+  </data>
+  <data name="TranscribeLevelLabel" xml:space="preserve">
+    <value>Nivel</value>
+  </data>
+  <data name="TranscribeLanguageLabel" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="TranscribeLevelTip" xml:space="preserve">
+    <value>Cuanto más fiel el nivel, más tarda y más pesa su modelo.</value>
+  </data>
+  <data name="TranscribeLanguageTip" xml:space="preserve">
+    <value>El idioma en que se canta. «Detectar idioma» lo deja a elección del programa.</value>
+  </data>
+  <data name="TranscribeSongTip" xml:space="preserve">
+    <value>Transcribe la letra de la canción abierta, en segundo plano.</value>
+  </data>
+  <data name="TranscribeFolderTip" xml:space="preserve">
+    <value>Transcribe todas las canciones de una carpeta, en segundo plano. Cada una guarda su proyecto al lado.</value>
+  </data>
+  <data name="TranscribeProgressName" xml:space="preserve">
+    <value>Avance de la transcripción</value>
+  </data>
+  <data name="TranscribeStatusName" xml:space="preserve">
+    <value>Estado de la transcripción</value>
+  </data>
+  <data name="TranscribeCancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="TranscribeCancelTip" xml:space="preserve">
+    <value>Detiene la descarga o el reconocimiento en curso.</value>
+  </data>
+  <data name="TranscribeApply" xml:space="preserve">
+    <value>Usar como letra</value>
+  </data>
+  <data name="TranscribeApplyTip" xml:space="preserve">
+    <value>Sustituye la letra del proyecto por la transcripción.</value>
+  </data>
+  <data name="TranscribeDiscard" xml:space="preserve">
+    <value>Descartar</value>
+  </data>
+  <data name="TranscribeDiscardTip" xml:space="preserve">
+    <value>Tira la transcripción sin tocar la letra.</value>
+  </data>
+  <data name="TranscribePendingName" xml:space="preserve">
+    <value>Transcripción pendiente</value>
+  </data>
+  <data name="TranscribeBatchSummaryName" xml:space="preserve">
+    <value>Estado de la carpeta</value>
+  </data>
+  <data name="TranscribeBatchListName" xml:space="preserve">
+    <value>Canciones de la carpeta</value>
+  </data>
+  <data name="TranscribeBatchCancel" xml:space="preserve">
+    <value>Cancelar carpeta</value>
+  </data>
+  <data name="TranscribeBatchCancelTip" xml:space="preserve">
+    <value>Detiene la canción en curso y deja las demás sin transcribir.</value>
+  </data>
+  <data name="TranscribeBatchOpen" xml:space="preserve">
+    <value>Abrir carpeta</value>
+  </data>
+  <data name="TranscribeBatchOpenTip" xml:space="preserve">
+    <value>Abre la carpeta en el Explorador.</value>
+  </data>
+  <data name="TranscribeCaption" xml:space="preserve">
+    <value>Es un borrador automático: revisa la letra y ajusta los tiempos.</value>
+  </data>
+  <data name="StatusBarTranscriptionName" xml:space="preserve">
+    <value>Transcripción</value>
+  </data>
+  <data name="SettingsSectionTranscription" xml:space="preserve">
+    <value>Transcripción</value>
+  </data>
+  <data name="SettingsTranscriptionModels" xml:space="preserve">
+    <value>Modelos</value>
+  </data>
+  <data name="SettingsTranscriptionDelete" xml:space="preserve">
+    <value>Borrar</value>
+  </data>
+  <data name="SettingsTranscriptionDeleteTip" xml:space="preserve">
+    <value>Borra el modelo descargado de este nivel.</value>
+  </data>
+  <data name="SettingsTranscriptionDeleteName" xml:space="preserve">
+    <value>Borrar el modelo {0}</value>
+  </data>
+  <data name="SettingsTranscriptionFolder" xml:space="preserve">
+    <value>Carpeta de descargas</value>
+  </data>
+  <data name="SettingsTranscriptionOpenFolder" xml:space="preserve">
+    <value>Abrir carpeta</value>
+  </data>
+  <data name="SettingsTranscriptionOpenFolderTip" xml:space="preserve">
+    <value>Abre en el Explorador la carpeta donde se guardan el programa y los modelos.</value>
+  </data>
+  <data name="SettingsTranscriptionRuntime" xml:space="preserve">
+    <value>Visual C++ 2015–2022 (x64)</value>
+  </data>
+  <data name="SettingsTranscriptionRuntimeState" xml:space="preserve">
+    <value>Estado del runtime de Visual C++</value>
+  </data>
+  <data name="SettingsTranscriptionPrivacy" xml:space="preserve">
+    <value>El reconocimiento es local: la música y la letra no salen de este equipo. Solo se descargan el programa y los modelos, una vez y con tu permiso.</value>
+  </data>
+</root>

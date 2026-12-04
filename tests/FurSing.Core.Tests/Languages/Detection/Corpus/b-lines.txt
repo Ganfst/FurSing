@@ -1,0 +1,102 @@
+es|Las olas borran mi nombre en la arena
+es|Esta ciudad no duerme y yo tampoco
+es|Prende una vela por los que no volvieron
+es|Mis zapatos rotos conocen todos tus caminos
+es|Dame un motivo para quedarme
+es|Tarde o temprano el tiempo te alcanza
+es|Cuéntame un secreto antes de que amanezca
+es|Y aunque duela lo volvería a hacer
+es|Las estrellas no saben mentir
+es|Sube el volumen que se acaba el verano
+es|Tu risa es mi mejor medicina
+es|Nadie me enseñó a olvidarte
+es|Vengo de un barrio donde el sol se cuela por las rejas
+es|Guárdame un lugar en tu memoria
+es|Qué bonito es perderse contigo
+en|The waves wash my name from the sand
+en|This city never sleeps and neither do I
+en|Light a candle for the ones who never came home
+en|My broken shoes know every road to you
+en|Give me a reason to stay
+en|Sooner or later time catches up with you
+en|Whisper a secret before the sun comes up
+en|And even if it hurts I'd do it all again
+en|The stars don't know how to lie
+en|Turn it up, the summer's almost gone
+en|Your laughter is my best medicine
+en|Nobody taught me how to forget you
+en|I come from a block where the sunlight leaks through the bars
+en|Save me a place in your memory
+en|It feels so good to get lost with you
+pt|As ondas apagam meu nome na areia
+pt|Essa cidade não dorme e eu também não
+pt|Acende uma vela pra quem não voltou
+pt|Meus sapatos velhos conhecem todos os teus caminhos
+pt|Me dá um motivo pra ficar
+pt|Mais cedo ou mais tarde o tempo te alcança
+pt|Conta um segredo antes de amanhecer
+pt|E mesmo que doa eu faria de novo
+pt|As estrelas não sabem mentir
+pt|Aumenta o volume que o verão está acabando
+pt|O teu sorriso é o meu melhor remédio
+pt|Ninguém me ensinou a te esquecer
+pt|Eu venho de um bairro onde o sol entra pelas grades
+pt|Guarda um lugar pra mim na tua memória
+pt|Como é bom se perder com você
+it|Le onde cancellano il mio nome sulla sabbia
+it|Questa città non dorme e nemmeno io
+it|Accendi una candela per chi non è tornato
+it|Le mie scarpe rotte conoscono tutte le tue strade
+it|Dammi una ragione per restare
+it|Prima o poi il tempo ti raggiunge
+it|Raccontami un segreto prima dell'alba
+it|E anche se fa male lo rifarei
+it|Le stelle non sanno mentire
+it|Alza il volume che l'estate sta finendo
+it|La tua risata è la mia medicina migliore
+it|Nessuno mi ha insegnato a dimenticarti
+it|Vengo da un quartiere dove il sole entra dalle sbarre
+it|Tieni un posto per me nella tua memoria
+it|Com'è bello perdersi con te
+fr|Les vagues effacent mon nom sur le sable
+fr|Cette ville ne dort pas et moi non plus
+fr|Allume une bougie pour ceux qui ne sont pas rentrés
+fr|Mes souliers usés connaissent tous tes chemins
+fr|Donne-moi une raison de rester
+fr|Tôt ou tard le temps te rattrape
+fr|Raconte-moi un secret avant l'aube
+fr|Et même si ça fait mal je le referais
+fr|Les étoiles ne savent pas mentir
+fr|Monte le son, l'été touche à sa fin
+fr|Ton rire est ma meilleure médecine
+fr|Personne ne m'a appris à t'oublier
+fr|Je viens d'un quartier où le soleil entre par les barreaux
+fr|Garde-moi une place dans ta mémoire
+fr|Qu'il est doux de se perdre avec toi
+de|Die Wellen löschen meinen Namen im Sand
+de|Diese Stadt schläft nie und ich auch nicht
+de|Zünde eine Kerze an für die, die nicht heimkamen
+de|Meine alten Schuhe kennen alle deine Wege
+de|Gib mir einen Grund zu bleiben
+de|Früher oder später holt dich die Zeit ein
+de|Erzähl mir ein Geheimnis vor der Dämmerung
+de|Und auch wenn es wehtut, ich würde es wieder tun
+de|Die Sterne können nicht lügen
+de|Dreh die Musik auf, der Sommer geht zu Ende
+de|Dein Lachen ist meine beste Medizin
+de|Niemand hat mir beigebracht, dich zu vergessen
+de|Ich komme aus einem Viertel, wo die Sonne durch die Gitter fällt
+de|Heb mir einen Platz in deiner Erinnerung auf
+de|Wie schön es ist, mit dir verloren zu gehen
+ja|波の音が僕の名前を消していく
+ja|この街は眠らない
+ja|あの日の約束を覚えてる
+ko|파도가 내 이름을 지워 가
+ko|이 도시는 잠들지 않아
+ko|그날의 약속을 기억해
+zh|海浪抹去了我的名字
+zh|这座城市从不睡觉
+zh|我记得那天的约定
+ru|Волны стирают моё имя на песке
+ru|Этот город не спит, и я тоже
+ru|Я помню то обещание

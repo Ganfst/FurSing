@@ -1,0 +1,24 @@
+# Salida de compilación de .NET
+bin/
+obj/
+artifacts/
+
+# Visual Studio, VS Code y Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# Resultados de pruebas y cobertura
+TestResults/
+*.trx
+coverage*.xml
+
+# Publicación e instalador (los genera installer/publicar.ps1)
+installer/publicado/
+installer/salida/
+installer/ffmpeg/
+
+# Windows
+Thumbs.db
+Desktop.ini

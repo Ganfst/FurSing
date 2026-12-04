@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\FurSing.Core\FurSing.Core.csproj" />
+    <ProjectReference Include="..\FurSing.Rendering\FurSing.Rendering.csproj" />
+    <ProjectReference Include="..\FurSing.Media\FurSing.Media.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="SkiaSharp" Version="4.158.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="FurSing.App.Tests" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>FurSing</AssemblyName>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <NeutralLanguage>es</NeutralLanguage>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\FurSing.ico</ApplicationIcon>
+    <Version>0.9.0</Version>
+    <Product>FurSing</Product>
+    <Description>Editor de videos de karaoke</Description>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\FurSing.ico" />
+    <Resource Include="Assets\FurSing.png" />
+    <EmbeddedResource Include="Assets\FurSing.ico" LogicalName="FurSing.Assets.FurSing.ico" />
+    <EmbeddedResource Include="Assets\FurSing.png" LogicalName="FurSing.Assets.FurSing.png" />
+  </ItemGroup>
+
+</Project>

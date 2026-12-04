@@ -1,0 +1,1840 @@
+﻿<Window x:Class="FurSing.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="clr-namespace:FurSing.App.Resources"
+        xmlns:vm="clr-namespace:FurSing.App.ViewModels"
+        xmlns:timeline="clr-namespace:FurSing.App.Timeline"
+        xmlns:controls="clr-namespace:FurSing.App.Controls"
+        xmlns:preview="clr-namespace:FurSing.App.Preview"
+        Title="{Binding WindowTitle}"
+        Icon="pack://application:,,,/FurSing;component/Assets/FurSing.ico"
+        Height="820" Width="1280"
+        MinHeight="640" MinWidth="1180"
+        WindowStartupLocation="CenterScreen"
+        AllowDrop="True"
+        Closing="OnClosing"
+        DragOver="OnDragOver"
+        Drop="OnDrop"
+        Deactivated="OnDeactivated"
+        PreviewKeyDown="OnPreviewKeyDown">
+    <Window.InputBindings>
+        <KeyBinding Key="N" Modifiers="Ctrl" Command="{Binding NewCommand}" />
+        <KeyBinding Key="O" Modifiers="Ctrl" Command="{Binding OpenCommand}" />
+        <KeyBinding Key="S" Modifiers="Ctrl" Command="{Binding SaveCommand}" />
+        <KeyBinding Key="S" Modifiers="Ctrl+Shift" Command="{Binding SaveAsCommand}" />
+        <KeyBinding Key="E" Modifiers="Ctrl" Command="{Binding ExportCommand}" />
+        <KeyBinding Key="F5" Command="{Binding StartSyncCommand}" />
+        <KeyBinding Key="D1" Modifiers="Ctrl" Command="{Binding SelectModuleCommand}" CommandParameter="{x:Static vm:AppModule.Song}" />
+        <KeyBinding Key="D2" Modifiers="Ctrl" Command="{Binding SelectModuleCommand}" CommandParameter="{x:Static vm:AppModule.Lyrics}" />
+        <KeyBinding Key="D3" Modifiers="Ctrl" Command="{Binding SelectModuleCommand}" CommandParameter="{x:Static vm:AppModule.Sync}" />
+        <KeyBinding Key="D4" Modifiers="Ctrl" Command="{Binding SelectModuleCommand}" CommandParameter="{x:Static vm:AppModule.Style}" />
+        <KeyBinding Key="D5" Modifiers="Ctrl" Command="{Binding SelectModuleCommand}" CommandParameter="{x:Static vm:AppModule.Scene}" />
+        <KeyBinding Key="D6" Modifiers="Ctrl" Command="{Binding SelectModuleCommand}" CommandParameter="{x:Static vm:AppModule.Export}" />
+        <KeyBinding Key="OemComma" Modifiers="Ctrl" Command="{Binding OpenSettingsCommand}" />
+    </Window.InputBindings>
+    <Window.Resources>
+        <!-- Una línea de la guía: número, título y descripción. La usan la bienvenida y la superposición. -->
+        <DataTemplate x:Key="GuideStepRow" DataType="{x:Type vm:GuideStepItem}">
+            <Grid Margin="0,0,0,5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="28" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource AccentTextBrush}"
+                           Text="{Binding Number}" />
+                <StackPanel Grid.Column="1">
+                    <TextBlock FontWeight="SemiBold" Text="{Binding LongTitle}" TextWrapping="Wrap" />
+                    <TextBlock Style="{StaticResource SecondaryText}" Text="{Binding Description}" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+
+        <!-- Las dos barras de la marca. Se dibujan sobre un lienzo propio y el Viewbox las ajusta al tamaño
+             del elemento que las lleva (el logo, la figura de los estados vacíos). -->
+        <ControlTemplate x:Key="BrandBars" TargetType="ContentControl">
+            <Viewbox Stretch="Uniform">
+                <Canvas Width="52" Height="28">
+                    <Border Canvas.Left="0" Canvas.Top="0" Width="52" Height="10" CornerRadius="3"
+                            Background="{DynamicResource OnAccentBrush}" Opacity="0.9" />
+                    <Border Canvas.Left="0" Canvas.Top="0" Width="26" Height="10" CornerRadius="3,0,0,3"
+                            Background="{DynamicResource HighlightRedBrush}" />
+                    <Border Canvas.Left="0" Canvas.Top="18" Width="36" Height="10" CornerRadius="3"
+                            Background="{DynamicResource OnAccentBrush}" Opacity="0.55" />
+                </Canvas>
+            </Viewbox>
+        </ControlTemplate>
+
+        <!-- Un campo con su rótulo encima, el patrón de todas las páginas de módulo. -->
+        <Style x:Key="FieldLabel" TargetType="TextBlock" BasedOn="{StaticResource Caption}">
+            <Setter Property="Margin" Value="0,0,0,4" />
+        </Style>
+    </Window.Resources>
+    <Window.TaskbarItemInfo>
+        <TaskbarItemInfo ProgressState="{Binding ExportTaskbarState}"
+                         ProgressValue="{Binding ExportProgress}" />
+    </Window.TaskbarItemInfo>
+    <Grid x:Name="RootGrid" SizeChanged="OnRootSizeChanged">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44" />
+            <RowDefinition Height="3" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="24" />
+        </Grid.RowDefinitions>
+
+        <!-- Cabecera: la marca y el menú -->
+        <Border Grid.Row="0" Background="{DynamicResource Bg1Brush}">
+            <StackPanel Margin="16,0,0,0" Orientation="Horizontal">
+                <Border Style="{StaticResource LogoMark}" Padding="4" VerticalAlignment="Center">
+                    <ContentControl Focusable="False" IsTabStop="False" Template="{StaticResource BrandBars}" />
+                </Border>
+                <TextBlock Margin="8,0,24,0" VerticalAlignment="Center" FontSize="20" FontWeight="Bold">
+                    <Run Foreground="{DynamicResource TextPrimaryBrush}" Text="Fur" /><Run Foreground="{DynamicResource AccentTextBrush}" Text="Sing" />
+                </TextBlock>
+
+                <Menu VerticalAlignment="Center" Background="Transparent" IsEnabled="{Binding IsNotSyncing}">
+                    <MenuItem AutomationProperties.AutomationId="MenuFile" Header="{x:Static res:Strings.MenuFile}">
+                        <MenuItem AutomationProperties.AutomationId="MenuNew"
+                                  Command="{Binding NewCommand}"
+                                  Header="{x:Static res:Strings.MenuNew}"
+                                  InputGestureText="{x:Static res:Strings.ShortcutNew}" />
+                        <MenuItem AutomationProperties.AutomationId="MenuOpen"
+                                  Command="{Binding OpenCommand}"
+                                  Header="{x:Static res:Strings.MenuOpen}"
+                                  InputGestureText="{x:Static res:Strings.ShortcutOpen}" />
+                        <MenuItem AutomationProperties.AutomationId="MenuImportSubtitles"
+                                  Command="{Binding ImportSubtitlesCommand}"
+                                  Header="{x:Static res:Strings.MenuImportSubtitles}" />
+                        <MenuItem x:Name="RecentMenu"
+                                  AutomationProperties.AutomationId="RecentMenu"
+                                  Header="{x:Static res:Strings.MenuOpenRecent}"
+                                  IsEnabled="{Binding HasRecentProjects}"
+                                  ItemsSource="{Binding RecentProjects}"
+                                  MenuItem.Click="OnRecentMenuClick">
+                            <!-- El nombre va en un TextBlock: en un encabezado de texto un guion bajo sería una tecla de acceso. -->
+                            <MenuItem.ItemContainerStyle>
+                                <Style TargetType="MenuItem" BasedOn="{StaticResource {x:Type MenuItem}}">
+                                    <Setter Property="ToolTip" Value="{Binding Path}" />
+                                </Style>
+                            </MenuItem.ItemContainerStyle>
+                            <MenuItem.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:RecentProjectItem}">
+                                    <TextBlock Text="{Binding Name}" />
+                                </DataTemplate>
+                            </MenuItem.ItemTemplate>
+                        </MenuItem>
+                        <MenuItem AutomationProperties.AutomationId="MenuSave"
+                                  Command="{Binding SaveCommand}"
+                                  Header="{x:Static res:Strings.MenuSave}"
+                                  InputGestureText="{x:Static res:Strings.ShortcutSave}" />
+                        <MenuItem AutomationProperties.AutomationId="MenuSaveAs"
+                                  Command="{Binding SaveAsCommand}"
+                                  Header="{x:Static res:Strings.MenuSaveAs}"
+                                  InputGestureText="{x:Static res:Strings.ShortcutSaveAs}" />
+                        <MenuItem AutomationProperties.AutomationId="MenuExport"
+                                  Command="{Binding ExportCommand}"
+                                  Header="{x:Static res:Strings.MenuExport}"
+                                  InputGestureText="{x:Static res:Strings.ShortcutExport}" />
+                        <Separator />
+                        <MenuItem AutomationProperties.AutomationId="MenuSettings"
+                                  Command="{Binding OpenSettingsCommand}"
+                                  Header="{x:Static res:Strings.MenuSettings}"
+                                  InputGestureText="{x:Static res:Strings.ShortcutSettings}" />
+                        <Separator />
+                        <MenuItem AutomationProperties.AutomationId="MenuExit"
+                                  Click="OnExitClick"
+                                  Header="{x:Static res:Strings.MenuExit}"
+                                  InputGestureText="{x:Static res:Strings.ShortcutExit}" />
+                    </MenuItem>
+                    <MenuItem AutomationProperties.AutomationId="MenuSync" Header="{x:Static res:Strings.MenuSync}">
+                        <MenuItem AutomationProperties.AutomationId="MenuStartSync"
+                                  Command="{Binding StartSyncCommand}"
+                                  Header="{x:Static res:Strings.MenuStartSync}"
+                                  InputGestureText="{x:Static res:Strings.ShortcutStartSync}" />
+                        <Separator />
+                        <MenuItem AutomationProperties.AutomationId="MenuClearSyncFrom"
+                                  Command="{Binding ClearSyncFromPositionCommand}"
+                                  Header="{x:Static res:Strings.MenuClearSyncFrom}" />
+                        <MenuItem AutomationProperties.AutomationId="MenuClearSync"
+                                  Command="{Binding ClearSyncCommand}"
+                                  Header="{x:Static res:Strings.MenuClearSync}" />
+                    </MenuItem>
+                    <MenuItem x:Name="MenuHelp" AutomationProperties.AutomationId="MenuHelp"
+                              Header="{x:Static res:Strings.MenuHelp}">
+                        <MenuItem x:Name="MenuShowGuide" AutomationProperties.AutomationId="MenuShowGuide"
+                                  Command="{Binding ShowGuideCommand}"
+                                  Header="{x:Static res:Strings.MenuShowGuide}" />
+                        <MenuItem x:Name="MenuToggleHints" AutomationProperties.AutomationId="MenuToggleHints"
+                                  Header="{x:Static res:Strings.MenuToggleHints}"
+                                  IsCheckable="True"
+                                  IsChecked="{Binding HintsEnabled, Mode=TwoWay}" />
+                    </MenuItem>
+                </Menu>
+            </StackPanel>
+        </Border>
+
+        <!-- La barra firma: el tramo rojo crece con los pasos de la guía hechos (su ancho lo fija el código). -->
+        <Grid Grid.Row="1" x:Name="SignatureBar" AutomationProperties.AutomationId="SignatureBar">
+            <Border Style="{StaticResource SignatureTrack}" />
+            <Border x:Name="SignatureFill" Width="0" Style="{StaticResource SignatureFill}" />
+        </Grid>
+
+        <!-- La guía: en qué paso va, qué toca ahora y la única acción de acento de la pantalla. -->
+        <Border Grid.Row="2" Height="56"
+                AutomationProperties.AutomationId="GuideBar"
+                Style="{StaticResource GuideStrip}"
+                Visibility="{Binding IsWelcomeVisible, Converter={StaticResource VisibleWhenFalse}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock AutomationProperties.AutomationId="GuideStepCaption"
+                               Style="{StaticResource GuideStepCaption}"
+                               Text="{Binding GuideCaption}" />
+                    <Grid>
+                        <TextBlock x:Name="GuideHintText"
+                                   AutomationProperties.AutomationId="GuideHint"
+                                   Style="{StaticResource GuideSentence}"
+                                   Text="{Binding GuideHint}"
+                                   ToolTip="{Binding GuideHint}"
+                                   Visibility="{Binding IsGuideBarVisible, Converter={StaticResource VisibleWhenTrue}}" />
+                        <!-- Con las sugerencias apagadas: qué falta para poder sincronizar, o por dónde empezará. -->
+                        <TextBlock AutomationProperties.AutomationId="SyncHint"
+                                   Style="{StaticResource GuideSentence}"
+                                   Text="{Binding SyncHint}"
+                                   ToolTip="{Binding SyncHint}"
+                                   Visibility="{Binding IsSyncHintVisible, Converter={StaticResource VisibleWhenTrue}}" />
+                    </Grid>
+                </StackPanel>
+                <Button Grid.Column="1" Margin="16,0,0,0"
+                        VerticalAlignment="Center"
+                        AutomationProperties.AutomationId="GuidePrimaryButton"
+                        Command="{Binding GuidePrimaryCommand}"
+                        Content="{Binding GuidePrimaryLabel}"
+                        Style="{DynamicResource PrimaryButton}"
+                        Visibility="{Binding HasGuidePrimary, Converter={StaticResource VisibleWhenTrue}}" />
+            </Grid>
+        </Border>
+
+        <!-- El cuerpo: el riel de módulos, y a su derecha el editor o la bienvenida. -->
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="124" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- El riel: los seis módulos en el orden del trabajo y, abajo, Ajustes (último en el orden del Tab). Sin proyecto no se puede ir a ninguno. -->
+            <Border Grid.Column="0" AutomationProperties.AutomationId="ModuleRail" Style="{StaticResource RailPanel}">
+                <DockPanel Margin="0,10,0,10" LastChildFill="False">
+                    <StackPanel DockPanel.Dock="Top">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsWelcomeVisible}" Value="True">
+                                        <Setter Property="IsEnabled" Value="False" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <RadioButton AutomationProperties.AutomationId="NavSong" GroupName="Modules"
+                                     Content="{Binding Modules[0].Title}" ToolTip="{Binding Modules[0].Title}"
+                                     controls:Nav.Glyph="{Binding Modules[0].Glyph}"
+                                     controls:Nav.IsCurrent="{Binding Modules[0].IsCurrent}"
+                                     controls:Nav.IsDone="{Binding Modules[0].IsDone}"
+                                     IsChecked="{Binding SelectedModule, Converter={StaticResource EnumMatch}, ConverterParameter=Song, Mode=TwoWay}"
+                                     Style="{DynamicResource NavItem}" />
+                        <RadioButton AutomationProperties.AutomationId="NavLyrics" GroupName="Modules"
+                                     Content="{Binding Modules[1].Title}" ToolTip="{Binding Modules[1].Title}"
+                                     controls:Nav.Glyph="{Binding Modules[1].Glyph}"
+                                     controls:Nav.IsCurrent="{Binding Modules[1].IsCurrent}"
+                                     controls:Nav.IsDone="{Binding Modules[1].IsDone}"
+                                     IsChecked="{Binding SelectedModule, Converter={StaticResource EnumMatch}, ConverterParameter=Lyrics, Mode=TwoWay}"
+                                     Style="{DynamicResource NavItem}" />
+                        <RadioButton AutomationProperties.AutomationId="NavSync" GroupName="Modules"
+                                     Content="{Binding Modules[2].Title}" ToolTip="{Binding Modules[2].Title}"
+                                     controls:Nav.Glyph="{Binding Modules[2].Glyph}"
+                                     controls:Nav.IsCurrent="{Binding Modules[2].IsCurrent}"
+                                     controls:Nav.IsDone="{Binding Modules[2].IsDone}"
+                                     IsChecked="{Binding SelectedModule, Converter={StaticResource EnumMatch}, ConverterParameter=Sync, Mode=TwoWay}"
+                                     Style="{DynamicResource NavItem}" />
+                        <RadioButton AutomationProperties.AutomationId="NavStyle" GroupName="Modules"
+                                     Content="{Binding Modules[3].Title}" ToolTip="{Binding Modules[3].Title}"
+                                     controls:Nav.Glyph="{Binding Modules[3].Glyph}"
+                                     controls:Nav.IsCurrent="{Binding Modules[3].IsCurrent}"
+                                     controls:Nav.IsDone="{Binding Modules[3].IsDone}"
+                                     IsChecked="{Binding SelectedModule, Converter={StaticResource EnumMatch}, ConverterParameter=Style, Mode=TwoWay}"
+                                     Style="{DynamicResource NavItem}" />
+                        <RadioButton AutomationProperties.AutomationId="NavScene" GroupName="Modules"
+                                     Content="{Binding Modules[4].Title}" ToolTip="{Binding Modules[4].Title}"
+                                     controls:Nav.Glyph="{Binding Modules[4].Glyph}"
+                                     controls:Nav.IsCurrent="{Binding Modules[4].IsCurrent}"
+                                     controls:Nav.IsDone="{Binding Modules[4].IsDone}"
+                                     IsChecked="{Binding SelectedModule, Converter={StaticResource EnumMatch}, ConverterParameter=Scene, Mode=TwoWay}"
+                                     Style="{DynamicResource NavItem}" />
+                        <RadioButton AutomationProperties.AutomationId="NavExport" GroupName="Modules"
+                                     Content="{Binding Modules[5].Title}" ToolTip="{Binding Modules[5].Title}"
+                                     controls:Nav.Glyph="{Binding Modules[5].Glyph}"
+                                     controls:Nav.IsCurrent="{Binding Modules[5].IsCurrent}"
+                                     controls:Nav.IsDone="{Binding Modules[5].IsDone}"
+                                     IsChecked="{Binding SelectedModule, Converter={StaticResource EnumMatch}, ConverterParameter=Export, Mode=TwoWay}"
+                                     Style="{DynamicResource NavItem}" />
+                    </StackPanel>
+                    <Button DockPanel.Dock="Bottom" Margin="8,2"
+                            HorizontalContentAlignment="Left"
+                            AutomationProperties.AutomationId="SettingsButton"
+                            Command="{Binding OpenSettingsCommand}"
+                            Content="{x:Static res:Strings.NavSettings}"
+                            ContentTemplate="{StaticResource IconTextContent}"
+                            Height="40"
+                            Padding="12,0,0,0"
+                            Style="{DynamicResource QuietButton}"
+                            Tag="&#xE713;"
+                            ToolTip="{x:Static res:Strings.NavSettings}" />
+                </DockPanel>
+            </Border>
+
+            <!-- El editor: el panel del módulo, la letra y la vista previa, y debajo la reproducción y la línea de tiempo. -->
+            <Grid x:Name="EditorContent" Grid.Column="1"
+                  Visibility="{Binding IsWelcomeVisible, Converter={StaticResource VisibleWhenFalse}}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="304" />
+                    <ColumnDefinition x:Name="LyricsColumn" Width="260" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- El panel del módulo: cada página es hermana de las demás y solo se ve la del módulo elegido. -->
+                <Border Grid.Row="0" Grid.Column="0"
+                        Padding="16,12,16,0"
+                        AutomationProperties.AutomationId="ModulePanel"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="0,0,1,0">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" Margin="0,0,0,8"
+                                   AutomationProperties.AutomationId="ModuleTitle"
+                                   Style="{StaticResource ModuleTitle}"
+                                   Text="{Binding SelectedModuleTitle}" />
+                        <!-- Red de seguridad: ninguna página debería necesitarla con el tamaño mínimo. -->
+                        <ScrollViewer x:Name="ModuleScroll" Focusable="False" VerticalScrollBarVisibility="Auto">
+                            <!-- La barra de desplazamiento se dibuja sobre el contenido: solo si aparece se le deja su sitio. -->
+                            <Grid>
+                                <Grid.Style>
+                                    <Style TargetType="Grid">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ComputedVerticalScrollBarVisibility, ElementName=ModuleScroll}"
+                                                         Value="{x:Static Visibility.Visible}">
+                                                <Setter Property="Margin" Value="0,0,14,0" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Grid.Style>
+                                <!-- Canción -->
+                                <StackPanel x:Name="SongPage"
+                                            Visibility="{Binding SelectedModule, Converter={StaticResource EnumVisible}, ConverterParameter=Song}">
+                                    <Border Padding="12" Style="{StaticResource Card}">
+                                        <StackPanel>
+                                            <TextBlock Margin="0,0,0,6" Style="{StaticResource SectionHeader}"
+                                                       Text="{x:Static res:Strings.AudioHeader}" />
+                                            <DockPanel LastChildFill="True">
+                                                <Button DockPanel.Dock="Right"
+                                                        Margin="8,0,0,0"
+                                                        AutomationProperties.AutomationId="ChooseAudioButton"
+                                                        Command="{Binding ChooseAudioCommand}"
+                                                        Content="{Binding ChooseAudioLabel}"
+                                                        ContentTemplate="{StaticResource IconTextContent}"
+                                                        Style="{DynamicResource SecondaryButton}"
+                                                        Tag="&#xE8D6;"
+                                                        ToolTip="{x:Static res:Strings.ChooseAudioTip}" />
+                                                <TextBlock VerticalAlignment="Center"
+                                                           AutomationProperties.AutomationId="AudioFileName"
+                                                           Text="{Binding AudioFileName}"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           ToolTip="{Binding AudioFileName}" />
+                                            </DockPanel>
+
+                                            <TextBlock Margin="0,6,0,0"
+                                                       Style="{StaticResource Caption}"
+                                                       Text="{x:Static res:Strings.AudioDropHint}"
+                                                       TextWrapping="Wrap"
+                                                       Visibility="{Binding HasAudio, Converter={StaticResource VisibleWhenFalse}}" />
+
+                                            <TextBlock Margin="0,6,0,0"
+                                                       AutomationProperties.AutomationId="AudioMissingHint"
+                                                       Style="{StaticResource WarningText}"
+                                                       Text="{Binding AudioMissingText}"
+                                                       Visibility="{Binding IsAudioMissing, Converter={StaticResource VisibleWhenTrue}}" />
+
+                                            <StackPanel Margin="0,8,0,0"
+                                                        Visibility="{Binding IsLoadingAudio, Converter={StaticResource VisibleWhenTrue}}">
+                                                <TextBlock Style="{StaticResource Caption}"
+                                                           Text="{x:Static res:Strings.LoadingAudio}" />
+                                                <ProgressBar Height="4" Margin="0,6,0,0" IsIndeterminate="True" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border x:Name="SongDataExpander" Margin="0,8,0,0" Padding="12"
+                                            AutomationProperties.AutomationId="SongDataExpander"
+                                            Style="{StaticResource Card}">
+                                        <StackPanel IsEnabled="{Binding IsNotSyncing}">
+                                            <TextBlock Margin="0,0,0,6" Style="{StaticResource SectionHeader}"
+                                                       Text="{x:Static res:Strings.SongDataHeader}" />
+                                            <TextBox AutomationProperties.AutomationId="TitleBox"
+                                                     AutomationProperties.Name="{x:Static res:Strings.TitleLabel}"
+                                                     Text="{Binding Title, UpdateSourceTrigger=PropertyChanged}" />
+                                            <Grid Margin="0,6,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="8" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBox Grid.Column="0"
+                                                         AutomationProperties.AutomationId="ArtistBox"
+                                                         AutomationProperties.Name="{x:Static res:Strings.ArtistLabel}"
+                                                         Text="{Binding Artist, UpdateSourceTrigger=PropertyChanged}" />
+                                                <TextBox Grid.Column="2"
+                                                         AutomationProperties.AutomationId="AlbumBox"
+                                                         AutomationProperties.Name="{x:Static res:Strings.AlbumLabel}"
+                                                         Text="{Binding Album, UpdateSourceTrigger=PropertyChanged}" />
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- Letra -->
+                                <StackPanel x:Name="LyricsPage"
+                                            Visibility="{Binding SelectedModule, Converter={StaticResource EnumVisible}, ConverterParameter=Lyrics}">
+                                    <Button HorizontalAlignment="Stretch"
+                                            AutomationProperties.AutomationId="EditLyricsButton"
+                                            Command="{Binding EditLyricsCommand}"
+                                            Content="{Binding EditLyricsLabel}"
+                                            ContentTemplate="{StaticResource IconTextContent}"
+                                            Style="{DynamicResource SecondaryButton}"
+                                            Tag="&#xE70F;"
+                                            ToolTip="{x:Static res:Strings.EditLyricsTip}" />
+
+                                    <Border Margin="0,8,0,0" Padding="12,10" Style="{StaticResource Card}">
+                                        <StackPanel>
+                                            <TextBlock Margin="0,0,0,6" Style="{StaticResource SectionHeader}"
+                                                       Text="{x:Static res:Strings.ImportSubtitles}" />
+                                            <Button HorizontalAlignment="Stretch"
+                                                    AutomationProperties.AutomationId="ImportSubtitlesButton"
+                                                    Command="{Binding ImportSubtitlesCommand}"
+                                                    Content="{x:Static res:Strings.ImportSubtitlesButton}"
+                                                    ContentTemplate="{StaticResource IconTextContent}"
+                                                    Style="{DynamicResource SecondaryButton}"
+                                                    Tag="&#xE8E5;"
+                                                    ToolTip="{x:Static res:Strings.ImportSubtitlesTip}" />
+                                            <TextBlock Margin="0,6,0,0" Style="{StaticResource Caption}"
+                                                       Text="{x:Static res:Strings.ImportSubtitlesCaption}"
+                                                       TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <Border Margin="0,8,0,0" Padding="12,10" Style="{StaticResource Card}">
+                                        <StackPanel DataContext="{Binding Transcription}">
+                                            <TextBlock Margin="0,0,0,6" Style="{StaticResource SectionHeader}"
+                                                       Text="{x:Static res:Strings.TranscribeAudio}" />
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="56" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="Auto" />
+                                                </Grid.RowDefinitions>
+                                                <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center" Style="{StaticResource Caption}"
+                                                           Text="{x:Static res:Strings.TranscribeLevelLabel}" />
+                                                <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center" Style="{StaticResource Caption}"
+                                                           Text="{x:Static res:Strings.TranscribeLanguageLabel}" />
+                                                <ComboBox x:Name="TranscribePrecisionBox" Grid.Row="0" Grid.Column="1"
+                                                          AutomationProperties.AutomationId="TranscribePrecisionBox"
+                                                          AutomationProperties.Name="{x:Static res:Strings.TranscribeLevelLabel}"
+                                                          DisplayMemberPath="Label"
+                                                          ItemsSource="{Binding Qualities}"
+                                                          SelectedValue="{Binding Quality}"
+                                                          SelectedValuePath="Value"
+                                                          ToolTip="{x:Static res:Strings.TranscribeLevelTip}" />
+                                                <ComboBox x:Name="TranscribeLanguageBox" Grid.Row="1" Grid.Column="1" Margin="0,6,0,0"
+                                                          AutomationProperties.AutomationId="TranscribeLanguageBox"
+                                                          AutomationProperties.Name="{x:Static res:Strings.TranscribeLanguageLabel}"
+                                                          DisplayMemberPath="Label"
+                                                          ItemsSource="{Binding Languages}"
+                                                          SelectedValue="{Binding Language}"
+                                                          SelectedValuePath="Value"
+                                                          ToolTip="{x:Static res:Strings.TranscribeLanguageTip}" />
+                                            </Grid>
+                                            <Grid Margin="0,8,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="8" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Button x:Name="TranscribeSongButton" Grid.Column="0" HorizontalAlignment="Stretch" Padding="8,0"
+                                                        AutomationProperties.AutomationId="TranscribeSongButton"
+                                                        Command="{Binding TranscribeSongCommand}"
+                                                        Content="{x:Static res:Strings.TranscribeSong}"
+                                                        Style="{DynamicResource SecondaryButton}"
+                                                        ToolTip="{x:Static res:Strings.TranscribeSongTip}" />
+                                                <Button x:Name="TranscribeFolderButton" Grid.Column="2" HorizontalAlignment="Stretch" Padding="8,0"
+                                                        AutomationProperties.AutomationId="TranscribeFolderButton"
+                                                        Command="{Binding TranscribeFolderCommand}"
+                                                        Content="{x:Static res:Strings.TranscribeFolder}"
+                                                        Style="{DynamicResource SecondaryButton}"
+                                                        ToolTip="{x:Static res:Strings.TranscribeFolderTip}" />
+                                            </Grid>
+
+                                            <!-- Solo mientras se descarga o se reconoce. -->
+                                            <StackPanel Margin="0,8,0,0"
+                                                        Visibility="{Binding IsWorking, Converter={StaticResource VisibleWhenTrue}}">
+                                                <ProgressBar x:Name="TranscribeProgress" Height="4"
+                                                             AutomationProperties.AutomationId="TranscribeProgress"
+                                                             AutomationProperties.Name="{x:Static res:Strings.TranscribeProgressName}"
+                                                             Maximum="1" Minimum="0"
+                                                             Value="{Binding Progress, Mode=OneWay}">
+                                                    <ProgressBar.Style>
+                                                        <Style TargetType="ProgressBar" BasedOn="{StaticResource {x:Type ProgressBar}}">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsProgressKnown}" Value="False">
+                                                                    <Setter Property="IsIndeterminate" Value="True" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </ProgressBar.Style>
+                                                </ProgressBar>
+                                                <Button x:Name="TranscribeCancelButton" Margin="0,8,0,0" HorizontalAlignment="Stretch"
+                                                        AutomationProperties.AutomationId="TranscribeCancelButton"
+                                                        Command="{Binding CancelCommand}"
+                                                        Content="{x:Static res:Strings.TranscribeCancel}"
+                                                        Style="{DynamicResource SecondaryButton}"
+                                                        ToolTip="{x:Static res:Strings.TranscribeCancelTip}" />
+                                            </StackPanel>
+                                            <TextBlock x:Name="TranscribeStatus" Margin="0,8,0,0"
+                                                       AutomationProperties.AutomationId="TranscribeStatus"
+                                                       AutomationProperties.Name="{x:Static res:Strings.TranscribeStatusName}"
+                                                       Style="{StaticResource Caption}"
+                                                       Text="{Binding StatusText}"
+                                                       TextWrapping="Wrap"
+                                                       Visibility="{Binding StatusText, Converter={StaticResource VisibleWhenText}}" />
+
+                                            <!-- Solo con un resultado que espera una decisión. -->
+                                            <StackPanel Margin="0,8,0,0"
+                                                        Visibility="{Binding HasPendingResult, Converter={StaticResource VisibleWhenTrue}}">
+                                                <TextBlock x:Name="TranscribePendingText"
+                                                           AutomationProperties.Name="{x:Static res:Strings.TranscribePendingName}"
+                                                           Text="{Binding PendingSummary}" TextWrapping="Wrap" />
+                                                <Grid Margin="0,6,0,0">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="8" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Button x:Name="TranscribeApplyButton" Grid.Column="0" HorizontalAlignment="Stretch" Padding="8,0"
+                                                            AutomationProperties.AutomationId="TranscribeApplyButton"
+                                                            Command="{Binding ApplyPendingCommand}"
+                                                            Content="{x:Static res:Strings.TranscribeApply}"
+                                                            Style="{DynamicResource SecondaryButton}"
+                                                            ToolTip="{x:Static res:Strings.TranscribeApplyTip}" />
+                                                    <Button x:Name="TranscribeDiscardButton" Grid.Column="2" HorizontalAlignment="Stretch" Padding="8,0"
+                                                            AutomationProperties.AutomationId="TranscribeDiscardButton"
+                                                            Command="{Binding DiscardPendingCommand}"
+                                                            Content="{x:Static res:Strings.TranscribeDiscard}"
+                                                            Style="{DynamicResource SecondaryButton}"
+                                                            ToolTip="{x:Static res:Strings.TranscribeDiscardTip}" />
+                                                </Grid>
+                                            </StackPanel>
+
+                                            <!-- Solo con una carpeta en la lista: como mucho cuatro filas, el resto se desplaza. -->
+                                            <StackPanel Margin="0,8,0,0"
+                                                        Visibility="{Binding HasBatch, Converter={StaticResource VisibleWhenTrue}}">
+                                                <TextBlock x:Name="TranscribeBatchSummary"
+                                                           AutomationProperties.AutomationId="TranscribeBatchSummary"
+                                                           AutomationProperties.Name="{x:Static res:Strings.TranscribeBatchSummaryName}"
+                                                           Text="{Binding BatchSummary}" TextWrapping="Wrap" />
+                                                <ScrollViewer MaxHeight="96" Margin="0,6,0,0" Focusable="False"
+                                                              VerticalScrollBarVisibility="Auto">
+                                                    <ItemsControl x:Name="TranscribeBatchList"
+                                                                  AutomationProperties.AutomationId="TranscribeBatchList"
+                                                                  AutomationProperties.Name="{x:Static res:Strings.TranscribeBatchListName}"
+                                                                  Focusable="False" IsTabStop="False"
+                                                                  ItemsSource="{Binding BatchItems}">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <DockPanel Height="24" LastChildFill="True">
+                                                                    <!-- Un fallo trae su motivo: se recorta y la descripción emergente lo da entero. -->
+                                                                    <TextBlock x:Name="State" MaxWidth="124" Margin="8,0,0,0" DockPanel.Dock="Right"
+                                                                               VerticalAlignment="Center"
+                                                                               Foreground="{DynamicResource TextTertiaryBrush}"
+                                                                               Text="{Binding StateText}"
+                                                                               TextTrimming="CharacterEllipsis"
+                                                                               ToolTip="{Binding StateText}" />
+                                                                    <TextBlock VerticalAlignment="Center"
+                                                                               Text="{Binding Name}"
+                                                                               TextTrimming="CharacterEllipsis"
+                                                                               ToolTip="{Binding Name}" />
+                                                                </DockPanel>
+                                                                <DataTemplate.Triggers>
+                                                                    <DataTrigger Binding="{Binding IsWorking}" Value="True">
+                                                                        <Setter TargetName="State" Property="Foreground" Value="{DynamicResource AccentTextBrush}" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding State}" Value="Failed">
+                                                                        <Setter TargetName="State" Property="Foreground" Value="{DynamicResource WarningBrush}" />
+                                                                    </DataTrigger>
+                                                                </DataTemplate.Triggers>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </ScrollViewer>
+                                                <StackPanel Margin="0,6,0,0">
+                                                    <Button x:Name="TranscribeBatchCancelButton" Margin="0,0,0,6" HorizontalAlignment="Stretch" Padding="8,0"
+                                                            AutomationProperties.AutomationId="TranscribeBatchCancelButton"
+                                                            Command="{Binding CancelBatchCommand}"
+                                                            Content="{x:Static res:Strings.TranscribeBatchCancel}"
+                                                            Style="{DynamicResource SecondaryButton}"
+                                                            ToolTip="{x:Static res:Strings.TranscribeBatchCancelTip}"
+                                                            Visibility="{Binding IsBatchRunning, Converter={StaticResource VisibleWhenTrue}}" />
+                                                    <Button x:Name="TranscribeBatchOpenButton" HorizontalAlignment="Stretch" Padding="8,0"
+                                                            AutomationProperties.AutomationId="TranscribeBatchOpenButton"
+                                                            Command="{Binding OpenBatchFolderCommand}"
+                                                            Content="{x:Static res:Strings.TranscribeBatchOpen}"
+                                                            Style="{DynamicResource SecondaryButton}"
+                                                            ToolTip="{x:Static res:Strings.TranscribeBatchOpenTip}" />
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <TextBlock Margin="0,8,0,0" Style="{StaticResource Caption}"
+                                                       Text="{x:Static res:Strings.TranscribeCaption}"
+                                                       TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- Sincronía -->
+                                <StackPanel x:Name="SyncPage"
+                                            Visibility="{Binding SelectedModule, Converter={StaticResource EnumVisible}, ConverterParameter=Sync}">
+                                    <Border Padding="12" AutomationProperties.AutomationId="SyncSummaryCard"
+                                            Style="{StaticResource Card}">
+                                        <StackPanel>
+                                            <TextBlock Margin="0,0,0,8" Style="{StaticResource Numeric}"
+                                                       Text="{Binding SyncProgressText}" />
+                                            <!-- Mientras se sincroniza, «Detener» ocupa el lugar de «Iniciar». -->
+                                            <Grid>
+                                                <Button HorizontalAlignment="Stretch"
+                                                        AutomationProperties.AutomationId="StartSyncButton"
+                                                        Command="{Binding StartSyncCommand}"
+                                                        Content="{Binding StartSyncLabel}"
+                                                        ContentTemplate="{StaticResource IconTextContent}"
+                                                        Style="{DynamicResource SecondaryButton}"
+                                                        Tag="&#xE895;"
+                                                        ToolTip="{x:Static res:Strings.StartSyncTip}"
+                                                        Visibility="{Binding IsSyncing, Converter={StaticResource VisibleWhenFalse}}" />
+                                                <Button HorizontalAlignment="Stretch"
+                                                        AutomationProperties.AutomationId="StopSyncButton"
+                                                        Click="OnStopSyncClick"
+                                                        Content="{x:Static res:Strings.StopSync}"
+                                                        ContentTemplate="{StaticResource IconTextContent}"
+                                                        Style="{DynamicResource SecondaryButton}"
+                                                        Tag="&#xE71A;"
+                                                        ToolTip="{x:Static res:Strings.StopSyncTip}"
+                                                        Visibility="{Binding IsSyncing, Converter={StaticResource VisibleWhenTrue}}" />
+                                            </Grid>
+                                            <Button Margin="0,6,0,0" HorizontalAlignment="Stretch"
+                                                    AutomationProperties.AutomationId="ClearSyncButton"
+                                                    Click="OnClearSyncClick"
+                                                    Content="{x:Static res:Strings.ClearMarks}"
+                                                    ContentTemplate="{StaticResource IconTextContent}"
+                                                    IsEnabled="{Binding IsNotSyncing}"
+                                                    Style="{DynamicResource SecondaryButton}"
+                                                    Tag="&#xE74D;"
+                                                    ToolTip="{x:Static res:Strings.ClearMarksTip}"
+                                                    Visibility="{Binding HasSyncMarks, Converter={StaticResource VisibleWhenTrue}}">
+                                                <Button.ContextMenu>
+                                                    <ContextMenu>
+                                                        <MenuItem Command="{Binding PlacementTarget.DataContext.ClearSyncFromPositionCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                  Header="{x:Static res:Strings.MenuClearSyncFrom}" />
+                                                        <MenuItem Command="{Binding PlacementTarget.DataContext.ClearSyncCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}"
+                                                                  Header="{x:Static res:Strings.MenuClearSync}" />
+                                                    </ContextMenu>
+                                                </Button.ContextMenu>
+                                            </Button>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- Estilo: cuatro páginas. Las de Efectos y Posición reciben aquí los controles que faltan. -->
+                                <StackPanel x:Name="StylePageHost"
+                                            IsEnabled="{Binding IsNotSyncing}"
+                                            Visibility="{Binding SelectedModule, Converter={StaticResource EnumVisible}, ConverterParameter=Style}">
+                                    <UniformGrid x:Name="StylePages" Margin="0,0,0,8" Columns="4"
+                                                 AutomationProperties.AutomationId="StylePages">
+                                        <RadioButton Margin="0,0,3,0" Padding="4,0" FontSize="12" GroupName="StylePages"
+                                                     AutomationProperties.AutomationId="StylePageText"
+                                                     Content="{x:Static res:Strings.StylePageText}"
+                                                     IsChecked="{Binding SelectedStylePage, Converter={StaticResource EnumMatch}, ConverterParameter=Text, Mode=TwoWay}"
+                                                     Style="{DynamicResource Pill}" />
+                                        <RadioButton Margin="3,0" Padding="4,0" FontSize="12" GroupName="StylePages"
+                                                     AutomationProperties.AutomationId="StylePageColor"
+                                                     Content="{x:Static res:Strings.StylePageColor}"
+                                                     IsChecked="{Binding SelectedStylePage, Converter={StaticResource EnumMatch}, ConverterParameter=Color, Mode=TwoWay}"
+                                                     Style="{DynamicResource Pill}" />
+                                        <RadioButton Margin="3,0" Padding="4,0" FontSize="12" GroupName="StylePages"
+                                                     AutomationProperties.AutomationId="StylePageEffects"
+                                                     Content="{x:Static res:Strings.StylePageEffects}"
+                                                     IsChecked="{Binding SelectedStylePage, Converter={StaticResource EnumMatch}, ConverterParameter=Effects, Mode=TwoWay}"
+                                                     Style="{DynamicResource Pill}" />
+                                        <RadioButton Margin="3,0,0,0" Padding="4,0" FontSize="12" GroupName="StylePages"
+                                                     AutomationProperties.AutomationId="StylePagePosition"
+                                                     Content="{x:Static res:Strings.StylePagePosition}"
+                                                     IsChecked="{Binding SelectedStylePage, Converter={StaticResource EnumMatch}, ConverterParameter=Position, Mode=TwoWay}"
+                                                     Style="{DynamicResource Pill}" />
+                                    </UniformGrid>
+
+                                    <!-- Texto -->
+                                    <Border x:Name="StyleTextPage" Padding="12" Style="{StaticResource Card}"
+                                            Visibility="{Binding SelectedStylePage, Converter={StaticResource EnumVisible}, ConverterParameter=Text}">
+                                        <StackPanel>
+                                            <!-- Tres filas para que la página quepa sin desplazarse: fuente y tamaño, tres medidas, y los interruptores. -->
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="2*" />
+                                                    <ColumnDefinition Width="8" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.FontLabel}" />
+                                                    <ComboBox HorizontalAlignment="Stretch"
+                                                              AutomationProperties.AutomationId="StyleFontBox"
+                                                              AutomationProperties.Name="{x:Static res:Strings.FontLabel}"
+                                                              ItemsSource="{Binding FontFamilies}"
+                                                              SelectedItem="{Binding StyleFontFamily}" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.FontSizeLabel}" />
+                                                    <TextBox AutomationProperties.AutomationId="StyleFontSizeBox"
+                                                             AutomationProperties.Name="{x:Static res:Strings.FontSizeLabel}"
+                                                             KeyDown="OnNumericBoxKeyDown"
+                                                             Tag="Numeric"
+                                                             Text="{Binding StyleFontSize, Converter={StaticResource FlexibleNumber}, UpdateSourceTrigger=LostFocus}" />
+                                                </StackPanel>
+                                            </Grid>
+                                            <Grid Margin="0,8,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="8" />
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="8" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.LineSpacingLabel}" />
+                                                    <TextBox AutomationProperties.AutomationId="StyleLineSpacingBox"
+                                                             AutomationProperties.Name="{x:Static res:Strings.LineSpacingLabel}"
+                                                             KeyDown="OnNumericBoxKeyDown"
+                                                             Tag="Numeric"
+                                                             Text="{Binding StyleLineSpacing, Converter={StaticResource FlexibleNumber}, UpdateSourceTrigger=LostFocus}" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.LetterSpacingLabel}" />
+                                                    <TextBox AutomationProperties.AutomationId="StyleLetterSpacingBox"
+                                                             AutomationProperties.Name="{x:Static res:Strings.LetterSpacingTip}"
+                                                             KeyDown="OnNumericBoxKeyDown"
+                                                             Tag="Numeric"
+                                                             Text="{Binding StyleLetterSpacing, Converter={StaticResource FlexibleNumber}, UpdateSourceTrigger=LostFocus}"
+                                                             ToolTip="{x:Static res:Strings.LetterSpacingTip}" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="4">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.WordSpacingLabel}" />
+                                                    <TextBox AutomationProperties.AutomationId="StyleWordSpacingBox"
+                                                             AutomationProperties.Name="{x:Static res:Strings.WordSpacingTip}"
+                                                             KeyDown="OnNumericBoxKeyDown"
+                                                             Tag="Numeric"
+                                                             Text="{Binding StyleWordSpacing, Converter={StaticResource FlexibleNumber}, UpdateSourceTrigger=LostFocus}"
+                                                             ToolTip="{x:Static res:Strings.WordSpacingTip}" />
+                                                </StackPanel>
+                                            </Grid>
+                                            <!-- Negrita, cursiva y mayúsculas: tres interruptores en una fila. -->
+                                            <UniformGrid Margin="0,10,0,0" Columns="3">
+                                                <ToggleButton Margin="0,0,3,0" Padding="4,0" FontSize="12" FontWeight="Bold" Style="{DynamicResource TogglePill}"
+                                                              AutomationProperties.AutomationId="StyleBoldToggle"
+                                                              Content="{x:Static res:Strings.StyleBoldLabel}"
+                                                              IsChecked="{Binding StyleBold, Mode=TwoWay}" />
+                                                <ToggleButton Margin="3,0" Padding="4,0" FontSize="12" FontStyle="Italic" Style="{DynamicResource TogglePill}"
+                                                              AutomationProperties.AutomationId="StyleItalicToggle"
+                                                              Content="{x:Static res:Strings.StyleItalicLabel}"
+                                                              IsChecked="{Binding StyleItalic, Mode=TwoWay}" />
+                                                <ToggleButton Margin="3,0,0,0" Padding="4,0" FontSize="12" Style="{DynamicResource TogglePill}"
+                                                              AutomationProperties.AutomationId="StyleUpperToggle"
+                                                              Content="{x:Static res:Strings.StyleUpperLabel}"
+                                                              IsChecked="{Binding StyleUpperCase, Mode=TwoWay}" />
+                                            </UniformGrid>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Color -->
+                                    <Border x:Name="StyleColorPage" Padding="12" Style="{StaticResource Card}"
+                                            Visibility="{Binding SelectedStylePage, Converter={StaticResource EnumVisible}, ConverterParameter=Color}">
+                                        <StackPanel>
+                                            <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.TextColorLabel}" />
+                                            <controls:ColorField AutomationProperties.AutomationId="StyleTextColor"
+                                                                 Color="{Binding StyleTextColor, Mode=TwoWay}" />
+                                            <TextBlock Margin="0,8,0,4" Style="{StaticResource Caption}"
+                                                       Text="{x:Static res:Strings.HighlightColorLabel}" />
+                                            <controls:ColorField AutomationProperties.AutomationId="StyleHighlightColor"
+                                                                 Color="{Binding StyleHighlightColor, Mode=TwoWay}" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Efectos: los controles de la sombra y del borde van aquí. -->
+                                    <Border x:Name="StyleEffectsPage" Padding="12" Style="{StaticResource Card}"
+                                            Visibility="{Binding SelectedStylePage, Converter={StaticResource EnumVisible}, ConverterParameter=Effects}">
+                                        <StackPanel x:Name="StyleEffectsRows">
+                                            <!-- Borde y sombra: tres filas, para que la página quepa sin desplazarse. -->
+                                            <Grid Margin="0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="4" />
+                                                    <ColumnDefinition Width="60" />
+                                                    <ColumnDefinition Width="4" />
+                                                    <ColumnDefinition Width="60" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.OutlineColorLabel}" />
+                                                    <controls:ColorField AutomationProperties.AutomationId="StyleOutlineColor"
+                                                                         Color="{Binding StyleOutlineColor, Mode=TwoWay}"
+                                                                         ShowPresets="False" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.OutlineWidthLabel}" />
+                                                    <TextBox AutomationProperties.AutomationId="StyleOutlineWidthBox"
+                                                             AutomationProperties.Name="{x:Static res:Strings.OutlineWidthTip}"
+                                                             KeyDown="OnNumericBoxKeyDown"
+                                                             Tag="Numeric"
+                                                             Text="{Binding StyleOutlineWidth, Converter={StaticResource FlexibleNumber}, UpdateSourceTrigger=LostFocus}"
+                                                             ToolTip="{x:Static res:Strings.OutlineWidthTip}" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="4">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.OutlineOpacityLabel}" />
+                                                    <TextBox AutomationProperties.AutomationId="StyleOutlineOpacityBox"
+                                                             AutomationProperties.Name="{x:Static res:Strings.OutlineOpacityTip}"
+                                                             KeyDown="OnNumericBoxKeyDown"
+                                                             Tag="Numeric"
+                                                             Text="{Binding StyleOutlineOpacity, Converter={StaticResource FlexibleNumber}, UpdateSourceTrigger=LostFocus}"
+                                                             ToolTip="{x:Static res:Strings.OutlineOpacityTip}" />
+                                                </StackPanel>
+                                            </Grid>
+                                            <Grid Margin="0,8,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="4" />
+                                                    <ColumnDefinition Width="60" />
+                                                    <ColumnDefinition Width="4" />
+                                                    <ColumnDefinition Width="60" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.ShadowColorLabel}" />
+                                                    <controls:ColorField AutomationProperties.AutomationId="StyleShadowColor"
+                                                                         Color="{Binding StyleShadowColor, Mode=TwoWay}"
+                                                                         ShowPresets="False" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.ShadowOffsetLabel}" />
+                                                    <TextBox AutomationProperties.AutomationId="StyleShadowOffsetBox"
+                                                             AutomationProperties.Name="{x:Static res:Strings.ShadowOffsetTip}"
+                                                             KeyDown="OnNumericBoxKeyDown"
+                                                             Tag="Numeric"
+                                                             Text="{Binding StyleShadowOffset, Converter={StaticResource FlexibleNumber}, UpdateSourceTrigger=LostFocus}"
+                                                             ToolTip="{x:Static res:Strings.ShadowOffsetTip}" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="4">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.ShadowBlurLabel}" />
+                                                    <TextBox AutomationProperties.AutomationId="StyleShadowBlurBox"
+                                                             AutomationProperties.Name="{x:Static res:Strings.ShadowBlurTip}"
+                                                             KeyDown="OnNumericBoxKeyDown"
+                                                             Tag="Numeric"
+                                                             Text="{Binding StyleShadowBlur, Converter={StaticResource FlexibleNumber}, UpdateSourceTrigger=LostFocus}"
+                                                             ToolTip="{x:Static res:Strings.ShadowBlurTip}" />
+                                                </StackPanel>
+                                            </Grid>
+                                            <Grid Margin="0,8,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="4" />
+                                                    <ColumnDefinition Width="60" />
+                                                    <ColumnDefinition Width="4" />
+                                                    <ColumnDefinition Width="60" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0" Grid.ColumnSpan="5">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.ShadowOpacityLabel}" />
+                                                    <TextBox Width="60" HorizontalAlignment="Left"
+                                                             AutomationProperties.AutomationId="StyleShadowOpacityBox"
+                                                             AutomationProperties.Name="{x:Static res:Strings.ShadowOpacityTip}"
+                                                             KeyDown="OnNumericBoxKeyDown"
+                                                             Tag="Numeric"
+                                                             Text="{Binding StyleShadowOpacity, Converter={StaticResource FlexibleNumber}, UpdateSourceTrigger=LostFocus}"
+                                                             ToolTip="{x:Static res:Strings.ShadowOpacityTip}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Posición -->
+                                    <Border x:Name="StylePositionPage" Padding="12" Style="{StaticResource Card}"
+                                            Visibility="{Binding SelectedStylePage, Converter={StaticResource EnumVisible}, ConverterParameter=Position}">
+                                        <StackPanel x:Name="StylePositionRows">
+                                            <!-- Alineación y líneas visibles, una al lado de la otra. -->
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="12" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.AlignmentLabel}" />
+                                                    <ComboBox HorizontalAlignment="Stretch"
+                                                              AutomationProperties.AutomationId="StyleAlignmentBox"
+                                                              AutomationProperties.Name="{x:Static res:Strings.AlignmentLabel}"
+                                                              DisplayMemberPath="Label"
+                                                              ItemsSource="{Binding Alignments}"
+                                                              SelectedValue="{Binding StyleAlignment}"
+                                                              SelectedValuePath="Value" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.LinesToDisplayLabel}" />
+                                                    <ComboBox HorizontalAlignment="Stretch"
+                                                              AutomationProperties.AutomationId="StyleLinesBox"
+                                                              AutomationProperties.Name="{x:Static res:Strings.LinesToDisplayLabel}"
+                                                              ItemsSource="{Binding LinesToDisplayOptions}"
+                                                              SelectedItem="{Binding StyleLinesToDisplay}" />
+                                                </StackPanel>
+                                            </Grid>
+                                            <Grid Margin="0,8,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="12" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.VerticalPositionLabel}" />
+                                                    <ComboBox HorizontalAlignment="Stretch"
+                                                              AutomationProperties.AutomationId="StyleVerticalPositionBox"
+                                                              AutomationProperties.Name="{x:Static res:Strings.VerticalPositionLabel}"
+                                                              DisplayMemberPath="Label"
+                                                              ItemsSource="{Binding VerticalPositions}"
+                                                              SelectedValue="{Binding StyleVerticalPosition}"
+                                                              SelectedValuePath="Value" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.VerticalMarginLabel}" />
+                                                    <TextBox AutomationProperties.AutomationId="StyleVerticalMarginBox"
+                                                             AutomationProperties.Name="{x:Static res:Strings.VerticalMarginTip}"
+                                                             KeyDown="OnNumericBoxKeyDown"
+                                                             Tag="Numeric"
+                                                             Text="{Binding StyleVerticalMargin, Converter={StaticResource FlexibleNumber}, UpdateSourceTrigger=LostFocus}"
+                                                             ToolTip="{x:Static res:Strings.VerticalMarginTip}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- Escena: portada, transiciones y fondo. -->
+                                <StackPanel x:Name="ScenePageHost"
+                                            IsEnabled="{Binding IsNotSyncing}"
+                                            Visibility="{Binding SelectedModule, Converter={StaticResource EnumVisible}, ConverterParameter=Scene}">
+                                    <UniformGrid x:Name="ScenePages" Margin="0,0,0,8" Columns="3"
+                                                 AutomationProperties.AutomationId="ScenePages">
+                                        <RadioButton Margin="0,0,3,0" Padding="4,0" FontSize="12" GroupName="ScenePages"
+                                                     AutomationProperties.AutomationId="ScenePageTitle"
+                                                     Content="{x:Static res:Strings.ScenePageCover}"
+                                                     IsChecked="{Binding SelectedScenePage, Converter={StaticResource EnumMatch}, ConverterParameter=Cover, Mode=TwoWay}"
+                                                     Style="{DynamicResource Pill}" />
+                                        <RadioButton Margin="3,0" Padding="4,0" FontSize="12" GroupName="ScenePages"
+                                                     AutomationProperties.AutomationId="ScenePageTransitions"
+                                                     Content="{x:Static res:Strings.ScenePageTransitions}"
+                                                     IsChecked="{Binding SelectedScenePage, Converter={StaticResource EnumMatch}, ConverterParameter=Transitions, Mode=TwoWay}"
+                                                     Style="{DynamicResource Pill}" />
+                                        <RadioButton Margin="3,0,0,0" Padding="4,0" FontSize="12" GroupName="ScenePages"
+                                                     AutomationProperties.AutomationId="ScenePageBackground"
+                                                     Content="{x:Static res:Strings.ScenePageBackground}"
+                                                     IsChecked="{Binding SelectedScenePage, Converter={StaticResource EnumMatch}, ConverterParameter=Background, Mode=TwoWay}"
+                                                     Style="{DynamicResource Pill}" />
+                                    </UniformGrid>
+
+                                    <!-- Portada: los controles de la portada van aquí. -->
+                                    <Border x:Name="SceneCoverPage" Padding="12" Style="{StaticResource Card}"
+                                            Visibility="{Binding SelectedScenePage, Converter={StaticResource EnumVisible}, ConverterParameter=Cover}">
+                                        <StackPanel x:Name="SceneCoverRows">
+                                            <CheckBox Margin="0,0,0,6"
+                                                      AutomationProperties.AutomationId="TitleCardEnabledToggle"
+                                                      Content="{x:Static res:Strings.TitleCardOnLabel}"
+                                                      IsChecked="{Binding TitleCardEnabled, Mode=TwoWay}" />
+                                            <CheckBox Margin="0,0,0,6"
+                                                      AutomationProperties.AutomationId="TitleCardArtistToggle"
+                                                      Content="{x:Static res:Strings.TitleCardArtistLabel}"
+                                                      IsChecked="{Binding TitleCardShowArtist, Mode=TwoWay}"
+                                                      IsEnabled="{Binding TitleCardEnabled}" />
+                                            <CheckBox Margin="0,0,0,6"
+                                                      AutomationProperties.AutomationId="TitleCardAlbumToggle"
+                                                      Content="{x:Static res:Strings.TitleCardAlbumLabel}"
+                                                      IsChecked="{Binding TitleCardShowAlbum, Mode=TwoWay}"
+                                                      IsEnabled="{Binding TitleCardEnabled}" />
+                                            <Grid IsEnabled="{Binding TitleCardEnabled}">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="12" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.TitleCardSecondsLabel}" />
+                                                    <TextBox AutomationProperties.AutomationId="TitleCardDurationBox"
+                                                             AutomationProperties.Name="{x:Static res:Strings.TitleCardSecondsLabel}"
+                                                             KeyDown="OnNumericBoxKeyDown"
+                                                             Tag="Numeric"
+                                                             Text="{Binding TitleCardSeconds, Converter={StaticResource FlexibleNumber}, UpdateSourceTrigger=LostFocus}"
+                                                             ToolTip="{x:Static res:Strings.TitleCardSecondsLabel}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Transiciones: los controles de las transiciones y del efecto de las palabras van aquí. -->
+                                    <Border x:Name="SceneTransitionsPage" Padding="12" Style="{StaticResource Card}"
+                                            Visibility="{Binding SelectedScenePage, Converter={StaticResource EnumVisible}, ConverterParameter=Transitions}">
+                                        <StackPanel x:Name="SceneTransitionsRows">
+                                            <Grid Margin="0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="12" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.PageInLabel}" />
+                                                    <ComboBox HorizontalAlignment="Stretch"
+                                                              AutomationProperties.AutomationId="PageInBox"
+                                                              AutomationProperties.Name="{x:Static res:Strings.PageInLabel}"
+                                                              DisplayMemberPath="Label"
+                                                              ItemsSource="{Binding PageTransitions}"
+                                                              SelectedValue="{Binding StylePageIn}"
+                                                              SelectedValuePath="Value" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.PageOutLabel}" />
+                                                    <ComboBox HorizontalAlignment="Stretch"
+                                                              AutomationProperties.AutomationId="PageOutBox"
+                                                              AutomationProperties.Name="{x:Static res:Strings.PageOutLabel}"
+                                                              DisplayMemberPath="Label"
+                                                              ItemsSource="{Binding PageTransitions}"
+                                                              SelectedValue="{Binding StylePageOut}"
+                                                              SelectedValuePath="Value" />
+                                                </StackPanel>
+                                            </Grid>
+                                            <Grid Margin="0,8,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="12" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.TransitionMsLabel}" />
+                                                    <TextBox AutomationProperties.AutomationId="TransitionMsBox"
+                                                             AutomationProperties.Name="{x:Static res:Strings.TransitionMsLabel}"
+                                                             KeyDown="OnNumericBoxKeyDown"
+                                                             Tag="Numeric"
+                                                             Text="{Binding StyleTransitionMs, Converter={StaticResource FlexibleNumber}, UpdateSourceTrigger=LostFocus}"
+                                                             ToolTip="{x:Static res:Strings.TransitionMsLabel}" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2">
+                                                    <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.WordEffectLabel}" />
+                                                    <ComboBox HorizontalAlignment="Stretch"
+                                                              AutomationProperties.AutomationId="WordEffectBox"
+                                                              AutomationProperties.Name="{x:Static res:Strings.WordEffectLabel}"
+                                                              DisplayMemberPath="Label"
+                                                              ItemsSource="{Binding WordEffects}"
+                                                              SelectedValue="{Binding StyleWordEffect}"
+                                                              SelectedValuePath="Value" />
+                                                </StackPanel>
+                                            </Grid>
+                                            <TextBlock Margin="0,10,0,0" Style="{StaticResource Caption}"
+                                                       Text="{x:Static res:Strings.SceneTransitionsNote}"
+                                                       TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Fondo: bajo el tipo solo se ven los controles del tipo elegido. -->
+                                    <Border x:Name="SceneBackgroundPage" Padding="12" Style="{StaticResource Card}"
+                                            Visibility="{Binding SelectedScenePage, Converter={StaticResource EnumVisible}, ConverterParameter=Background}">
+                                        <StackPanel x:Name="SceneBackgroundRows">
+                                            <TextBlock Style="{StaticResource FieldLabel}" Text="{x:Static res:Strings.BackgroundTypeLabel}" />
+                                            <ComboBox HorizontalAlignment="Stretch"
+                                                      AutomationProperties.AutomationId="BackgroundModeBox"
+                                                      AutomationProperties.Name="{x:Static res:Strings.BackgroundTypeLabel}"
+                                                      DisplayMemberPath="Label"
+                                                      ItemsSource="{Binding BackgroundModes}"
+                                                      SelectedValue="{Binding StyleBackgroundMode}"
+                                                      SelectedValuePath="Value"
+                                                      ToolTip="{x:Static res:Strings.BackgroundTypeTip}" />
+
+                                            <!-- Imagen -->
+                                            <StackPanel Margin="0,10,0,0" Visibility="{Binding IsBackgroundImageMode, Converter={StaticResource VisibleWhenTrue}}">
+                                                <TextBlock AutomationProperties.AutomationId="BackgroundName"
+                                                           Text="{Binding BackgroundName}"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           ToolTip="{Binding BackgroundName}" />
+                                                <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                                                    <Button AutomationProperties.AutomationId="ChooseBackgroundButton"
+                                                            Command="{Binding ChooseBackgroundCommand}"
+                                                            Content="{x:Static res:Strings.ChooseBackground}"
+                                                            ContentTemplate="{StaticResource IconTextContent}"
+                                                            Style="{DynamicResource SecondaryButton}"
+                                                            Tag="&#xE91B;"
+                                                            ToolTip="{x:Static res:Strings.ChooseBackgroundTip}" />
+                                                    <Button Margin="8,0,0,0"
+                                                            AutomationProperties.AutomationId="ClearBackgroundButton"
+                                                            Command="{Binding ClearBackgroundCommand}"
+                                                            Content="{x:Static res:Strings.ClearBackground}"
+                                                            ContentTemplate="{StaticResource IconTextContent}"
+                                                            Style="{DynamicResource QuietButton}"
+                                                            Tag="&#xE74D;"
+                                                            ToolTip="{x:Static res:Strings.ClearBackgroundTip}" />
+                                                </StackPanel>
+                                            </StackPanel>
+
+                                            <!-- Varias imágenes -->
+                                            <StackPanel Margin="0,10,0,0" Visibility="{Binding IsBackgroundSlideshowMode, Converter={StaticResource VisibleWhenTrue}}">
+                                                <TextBlock AutomationProperties.AutomationId="BackgroundImagesSummary"
+                                                           Style="{StaticResource SecondaryText}"
+                                                           Text="{Binding BackgroundImagesSummary}" />
+                                                <ItemsControl Margin="0,4,0,0"
+                                                              AutomationProperties.AutomationId="BackgroundImageList"
+                                                              AutomationProperties.Name="{x:Static res:Strings.BackgroundImagesListName}"
+                                                              ItemsSource="{Binding BackgroundImageItems}">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate DataType="{x:Type vm:BackgroundImageItem}">
+                                                            <Grid Height="30">
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="*" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                    <ColumnDefinition Width="Auto" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <TextBlock Grid.Column="0" VerticalAlignment="Center"
+                                                                           Text="{Binding Name}"
+                                                                           TextTrimming="CharacterEllipsis"
+                                                                           ToolTip="{Binding Path}" />
+                                                                <TextBlock Grid.Column="1" Margin="4,0" VerticalAlignment="Center"
+                                                                           AutomationProperties.AutomationId="BackgroundImageMissingMark"
+                                                                           AutomationProperties.Name="{x:Static res:Strings.BackgroundImageMissingTip}"
+                                                                           FontFamily="{DynamicResource FontIcons}"
+                                                                           Foreground="{DynamicResource WarningBrush}"
+                                                                           Text="&#xE7BA;"
+                                                                           ToolTip="{x:Static res:Strings.BackgroundImageMissingTip}"
+                                                                           Visibility="{Binding IsMissing, Converter={StaticResource VisibleWhenTrue}}" />
+                                                                <Button Grid.Column="2" Width="28" Height="28" MinHeight="0" Padding="0"
+                                                                        AutomationProperties.AutomationId="BackgroundImageUpButton"
+                                                                        AutomationProperties.Name="{x:Static res:Strings.BackgroundImageUpTip}"
+                                                                        Command="{Binding DataContext.MoveBackgroundImageUpCommand, ElementName=SceneBackgroundPage}"
+                                                                        CommandParameter="{Binding}"
+                                                                        Content="&#xE70E;"
+                                                                        FontFamily="{DynamicResource FontIcons}" FontSize="12"
+                                                                        Style="{DynamicResource QuietButton}"
+                                                                        ToolTip="{x:Static res:Strings.BackgroundImageUpTip}" />
+                                                                <Button Grid.Column="3" Width="28" Height="28" MinHeight="0" Padding="0"
+                                                                        AutomationProperties.AutomationId="BackgroundImageDownButton"
+                                                                        AutomationProperties.Name="{x:Static res:Strings.BackgroundImageDownTip}"
+                                                                        Command="{Binding DataContext.MoveBackgroundImageDownCommand, ElementName=SceneBackgroundPage}"
+                                                                        CommandParameter="{Binding}"
+                                                                        Content="&#xE70D;"
+                                                                        FontFamily="{DynamicResource FontIcons}" FontSize="12"
+                                                                        Style="{DynamicResource QuietButton}"
+                                                                        ToolTip="{x:Static res:Strings.BackgroundImageDownTip}" />
+                                                                <Button Grid.Column="4" Width="28" Height="28" MinHeight="0" Padding="0"
+                                                                        AutomationProperties.AutomationId="BackgroundImageRemoveButton"
+                                                                        AutomationProperties.Name="{x:Static res:Strings.BackgroundImageRemoveTip}"
+                                                                        Command="{Binding DataContext.RemoveBackgroundImageCommand, ElementName=SceneBackgroundPage}"
+                                                                        CommandParameter="{Binding}"
+                                                                        Content="&#xE74D;"
+                                                                        FontFamily="{DynamicResource FontIcons}" FontSize="12"
+                                                                        Style="{DynamicResource QuietButton}"
+                                                                        ToolTip="{x:Static res:Strings.BackgroundImageRemoveTip}" />
+                                                            </Grid>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                                <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                                                    <Button AutomationProperties.AutomationId="AddBackgroundImagesButton"
+                                                            Command="{Binding AddBackgroundImagesCommand}"
+                                                            Content="{x:Static res:Strings.AddBackgroundImages}"
+                                                            ContentTemplate="{StaticResource IconTextContent}"
+                                                            Style="{DynamicResource SecondaryButton}"
+                                                            Tag="&#xE710;"
+                                                            ToolTip="{x:Static res:Strings.AddBackgroundImagesTip}" />
+                                                    <Button Margin="8,0,0,0"
+                                                            AutomationProperties.AutomationId="ClearBackgroundImagesButton"
+                                                            Command="{Binding ClearBackgroundImagesCommand}"
+                                                            Content="{x:Static res:Strings.ClearBackgroundImages}"
+                                                            ContentTemplate="{StaticResource IconTextContent}"
+                                                            Style="{DynamicResource QuietButton}"
+                                                            Tag="&#xE74D;"
+                                                            ToolTip="{x:Static res:Strings.ClearBackgroundImagesTip}" />
+                                                </StackPanel>
+                                            <TextBlock Margin="0,10,0,4" Style="{StaticResource Caption}"
+                                                       Text="{x:Static res:Strings.SlideSecondsLabel}" />
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="8" />
+                                                    <ColumnDefinition Width="56" />
+                                                </Grid.ColumnDefinitions>
+                                                <Slider Grid.Column="0" VerticalAlignment="Center"
+                                                        AutomationProperties.AutomationId="SlideSecondsSlider"
+                                                        AutomationProperties.Name="{x:Static res:Strings.SlideSecondsLabel}"
+                                                        LargeChange="5" Maximum="60" Minimum="2" SmallChange="1"
+                                                        ToolTip="{x:Static res:Strings.SlideSecondsLabel}"
+                                                        Value="{Binding StyleSlideSeconds, Converter={StaticResource FlexibleNumber}, Mode=TwoWay}" />
+                                                <TextBox Grid.Column="2"
+                                                         AutomationProperties.AutomationId="SlideSecondsBox"
+                                                         AutomationProperties.Name="{x:Static res:Strings.SlideSecondsLabel}"
+                                                         KeyDown="OnNumericBoxKeyDown"
+                                                         Tag="Numeric"
+                                                         Text="{Binding StyleSlideSeconds, Converter={StaticResource FlexibleNumber}, UpdateSourceTrigger=LostFocus}"
+                                                         ToolTip="{x:Static res:Strings.SlideSecondsLabel}" />
+                                            </Grid>
+                                            <TextBlock Margin="0,10,0,4" Style="{StaticResource Caption}"
+                                                       Text="{x:Static res:Strings.SlideTransitionLabel}" />
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="8" />
+                                                    <ColumnDefinition Width="56" />
+                                                </Grid.ColumnDefinitions>
+                                                <Slider Grid.Column="0" VerticalAlignment="Center"
+                                                        AutomationProperties.AutomationId="SlideTransitionSlider"
+                                                        AutomationProperties.Name="{x:Static res:Strings.SlideTransitionLabel}"
+                                                        LargeChange="250" Maximum="3000" Minimum="0" SmallChange="50"
+                                                        ToolTip="{x:Static res:Strings.SlideTransitionLabel}"
+                                                        Value="{Binding StyleSlideTransitionMs, Converter={StaticResource FlexibleNumber}, Mode=TwoWay}" />
+                                                <TextBox Grid.Column="2"
+                                                         AutomationProperties.AutomationId="SlideTransitionBox"
+                                                         AutomationProperties.Name="{x:Static res:Strings.SlideTransitionLabel}"
+                                                         KeyDown="OnNumericBoxKeyDown"
+                                                         Tag="Numeric"
+                                                         Text="{Binding StyleSlideTransitionMs, Converter={StaticResource FlexibleNumber}, UpdateSourceTrigger=LostFocus}"
+                                                         ToolTip="{x:Static res:Strings.SlideTransitionLabel}" />
+                                            </Grid>
+                                            </StackPanel>
+
+                                            <!-- Video -->
+                                            <StackPanel Margin="0,10,0,0" Visibility="{Binding IsBackgroundVideoMode, Converter={StaticResource VisibleWhenTrue}}">
+                                                <TextBlock AutomationProperties.AutomationId="BackgroundVideoName"
+                                                           Text="{Binding BackgroundVideoName}"
+                                                           TextTrimming="CharacterEllipsis"
+                                                           ToolTip="{Binding BackgroundVideoName}" />
+                                                <StackPanel Margin="0,8,0,0" Orientation="Horizontal">
+                                                    <Button AutomationProperties.AutomationId="ChooseBackgroundVideoButton"
+                                                            Command="{Binding ChooseBackgroundVideoCommand}"
+                                                            Content="{x:Static res:Strings.ChooseBackgroundVideo}"
+                                                            ContentTemplate="{StaticResource IconTextContent}"
+                                                            Style="{DynamicResource SecondaryButton}"
+                                                            Tag="&#xE714;"
+                                                            ToolTip="{x:Static res:Strings.ChooseBackgroundVideoTip}" />
+                                                    <Button Margin="8,0,0,0"
+                                                            AutomationProperties.AutomationId="ClearBackgroundVideoButton"
+                                                            Command="{Binding ClearBackgroundVideoCommand}"
+                                                            Content="{x:Static res:Strings.ClearBackground}"
+                                                            ContentTemplate="{StaticResource IconTextContent}"
+                                                            Style="{DynamicResource QuietButton}"
+                                                            Tag="&#xE74D;"
+                                                            ToolTip="{x:Static res:Strings.ClearBackgroundVideoTip}" />
+                                                </StackPanel>
+                                                <TextBlock Margin="0,6,0,0" Style="{StaticResource Caption}"
+                                                           Text="{x:Static res:Strings.BackgroundVideoCaption}"
+                                                           TextWrapping="Wrap" />
+                                            </StackPanel>
+
+                                            <!-- Para todos los tipos -->
+                                            <TextBlock Margin="0,10,0,4" Style="{StaticResource Caption}"
+                                                       Text="{x:Static res:Strings.BackgroundDimLabel}" />
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="8" />
+                                                    <ColumnDefinition Width="56" />
+                                                </Grid.ColumnDefinitions>
+                                                <Slider Grid.Column="0" VerticalAlignment="Center"
+                                                        AutomationProperties.AutomationId="BackgroundDimSlider"
+                                                        AutomationProperties.Name="{x:Static res:Strings.BackgroundDimLabel}"
+                                                        LargeChange="10" Maximum="80" Minimum="0" SmallChange="1"
+                                                        ToolTip="{x:Static res:Strings.BackgroundDimLabel}"
+                                                        Value="{Binding StyleBackgroundDim, Converter={StaticResource FlexibleNumber}, Mode=TwoWay}" />
+                                                <TextBox Grid.Column="2"
+                                                         AutomationProperties.AutomationId="BackgroundDimBox"
+                                                         AutomationProperties.Name="{x:Static res:Strings.BackgroundDimLabel}"
+                                                         KeyDown="OnNumericBoxKeyDown"
+                                                         Tag="Numeric"
+                                                         Text="{Binding StyleBackgroundDim, Converter={StaticResource FlexibleNumber}, UpdateSourceTrigger=LostFocus}"
+                                                         ToolTip="{x:Static res:Strings.BackgroundDimLabel}" />
+                                            </Grid>
+                                            <CheckBox Margin="0,12,0,0"
+                                                      AutomationProperties.AutomationId="BackgroundReactiveToggle"
+                                                      Content="{x:Static res:Strings.BackgroundReactiveLabel}"
+                                                      IsChecked="{Binding StyleBackgroundReactive, Mode=TwoWay}"
+                                                      ToolTip="{x:Static res:Strings.BackgroundReactiveTip}" />
+                                            <StackPanel AutomationProperties.AutomationId="ReactiveStrengthGroup"
+                                                        IsEnabled="{Binding StyleBackgroundReactive}">
+                                                <StackPanel.Style>
+                                                    <Style TargetType="StackPanel">
+                                                        <Style.Triggers>
+                                                            <Trigger Property="IsEnabled" Value="False">
+                                                                <Setter Property="Opacity" Value="0.4" />
+                                                            </Trigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </StackPanel.Style>
+                                                <TextBlock Margin="0,10,0,4" Style="{StaticResource Caption}"
+                                                           Text="{x:Static res:Strings.ReactiveStrengthLabel}" />
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="8" />
+                                                        <ColumnDefinition Width="56" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <Slider Grid.Column="0" VerticalAlignment="Center"
+                                                            AutomationProperties.AutomationId="ReactiveStrengthSlider"
+                                                            AutomationProperties.Name="{x:Static res:Strings.ReactiveStrengthLabel}"
+                                                            LargeChange="10" Maximum="100" Minimum="0" SmallChange="1"
+                                                            ToolTip="{x:Static res:Strings.ReactiveStrengthLabel}"
+                                                            Value="{Binding StyleReactiveStrength, Converter={StaticResource FlexibleNumber}, Mode=TwoWay}" />
+                                                    <TextBox Grid.Column="2"
+                                                             AutomationProperties.AutomationId="ReactiveStrengthBox"
+                                                             AutomationProperties.Name="{x:Static res:Strings.ReactiveStrengthLabel}"
+                                                             KeyDown="OnNumericBoxKeyDown"
+                                                             Tag="Numeric"
+                                                             Text="{Binding StyleReactiveStrength, Converter={StaticResource FlexibleNumber}, UpdateSourceTrigger=LostFocus}"
+                                                             ToolTip="{x:Static res:Strings.ReactiveStrengthLabel}" />
+                                                </Grid>
+                                            </StackPanel>
+                                            <TextBlock Margin="0,10,0,0"
+                                                       AutomationProperties.AutomationId="BackgroundNotice"
+                                                       Style="{StaticResource WarningText}"
+                                                       Text="{Binding BackgroundNotice}"
+                                                       TextWrapping="Wrap"
+                                                       Visibility="{Binding HasBackgroundNotice, Converter={StaticResource VisibleWhenTrue}}" />
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- Exportar -->
+                                <StackPanel x:Name="ExportPage"
+                                            Visibility="{Binding SelectedModule, Converter={StaticResource EnumVisible}, ConverterParameter=Export}">
+                                    <Border Padding="12" AutomationProperties.AutomationId="ExportSummaryCard"
+                                            Style="{StaticResource Card}">
+                                        <StackPanel>
+                                            <TextBlock Margin="0,0,0,6" Style="{StaticResource SectionHeader}"
+                                                       Text="{x:Static res:Strings.ExportSummary}" />
+                                            <TextBlock AutomationProperties.AutomationId="ExportTitle" FontWeight="SemiBold"
+                                                       Text="{Binding TitleDisplay}"
+                                                       TextTrimming="CharacterEllipsis" ToolTip="{Binding TitleDisplay}" />
+                                            <TextBlock Margin="0,2,0,10" Style="{StaticResource Numeric}"
+                                                       Text="{Binding DurationText}" />
+                                            <Button HorizontalAlignment="Stretch"
+                                                    AutomationProperties.AutomationId="ExportButton"
+                                                    Command="{Binding ExportCommand}"
+                                                    Content="{x:Static res:Strings.ExportVideoButton}"
+                                                    ContentTemplate="{StaticResource IconTextContent}"
+                                                    Style="{DynamicResource SecondaryButton}"
+                                                    Tag="&#xE714;"
+                                                    ToolTip="{x:Static res:Strings.ExportTip}"
+                                                    Visibility="{Binding IsSyncing, Converter={StaticResource VisibleWhenFalse}}" />
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </Grid>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+
+                <!-- La letra: siempre a la vista, también durante la pasada. -->
+                <Border Grid.Row="0" Grid.Column="1" Margin="12,12,0,12" Padding="12"
+                        Style="{StaticResource Card}">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top"
+                                   AutomationProperties.AutomationId="LyricsHeader"
+                                   Style="{StaticResource SectionHeader}"
+                                   Text="{x:Static res:Strings.LyricsHeader}" />
+
+                        <!-- Si la ventana es baja, el aviso se desplaza en lugar de recortarse. -->
+                        <ScrollViewer Focusable="False" VerticalScrollBarVisibility="Auto"
+                                      Visibility="{Binding HasLyrics, Converter={StaticResource VisibleWhenFalse}}">
+                            <StackPanel x:Name="LyricsEmptyState"
+                                        MaxWidth="360"
+                                        HorizontalAlignment="Center" VerticalAlignment="Center"
+                                        AutomationProperties.AutomationId="LyricsEmptyState">
+                                <Border Width="48" Height="48" Padding="10" Style="{StaticResource Emblem}"
+                                        CornerRadius="12">
+                                    <ContentControl Focusable="False" IsTabStop="False" Template="{StaticResource BrandBars}" />
+                                </Border>
+                                <TextBlock Margin="0,12,0,0" HorizontalAlignment="Center"
+                                           FontWeight="SemiBold"
+                                           Text="{x:Static res:Strings.LyricsEmptyTitle}"
+                                           TextAlignment="Center" TextWrapping="Wrap" />
+                                <TextBlock Margin="0,4,0,0" HorizontalAlignment="Center"
+                                           Style="{StaticResource SecondaryText}"
+                                           Text="{x:Static res:Strings.LyricsEmptyDrop}"
+                                           TextAlignment="Center" />
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <ScrollViewer x:Name="LyricsScroll"
+                                      Margin="0,8,0,0"
+                                      VerticalScrollBarVisibility="Auto"
+                                      Visibility="{Binding HasLyrics, Converter={StaticResource VisibleWhenTrue}}">
+                            <ItemsControl x:Name="LyricsItems"
+                                          AutomationProperties.AutomationId="LyricsLines"
+                                          ItemsSource="{Binding Lyrics.Lines}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate DataType="{x:Type vm:LyricLineItem}">
+                                        <ItemsControl ItemsSource="{Binding Words}">
+                                            <ItemsControl.Style>
+                                                <Style TargetType="ItemsControl">
+                                                    <Setter Property="Margin" Value="0,3" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding HasGapBefore}" Value="True">
+                                                            <Setter Property="Margin" Value="0,22,0,3" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </ItemsControl.Style>
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate>
+                                                    <WrapPanel />
+                                                </ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate DataType="{x:Type vm:LyricWordItem}">
+                                                    <!-- Borde y relleno constantes en todos los estados: cambiar de estado no recoloca la frase. -->
+                                                    <Border Margin="0,0,4,0" Padding="4,1"
+                                                            BorderThickness="2" CornerRadius="4">
+                                                        <Border.Style>
+                                                            <Style TargetType="Border">
+                                                                <Setter Property="BorderBrush" Value="Transparent" />
+                                                                <Setter Property="Background" Value="Transparent" />
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding State}" Value="Pending">
+                                                                        <Setter Property="Opacity" Value="0.55" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding State}" Value="Next">
+                                                                        <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                                                                    </DataTrigger>
+                                                                    <DataTrigger Binding="{Binding State}" Value="Singing">
+                                                                        <Setter Property="Background" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Border.Style>
+                                                        <TextBlock FontSize="15" Text="{Binding Text}">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding State}" Value="Singing">
+                                                                            <Setter Property="Foreground" Value="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+
+                <!-- La vista previa: siempre 16:9 -->
+                <Grid Grid.Row="0" Grid.Column="2" Margin="12,12,12,12">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="26" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <DockPanel Grid.Row="0">
+                        <StackPanel DockPanel.Dock="Right" VerticalAlignment="Top" Orientation="Horizontal">
+                            <ComboBox x:Name="PreviewQualityBox" Width="100" Height="24" MinHeight="0" Padding="8,0,0,0" FontSize="12"
+                                      AutomationProperties.AutomationId="PreviewQualityBox"
+                                      AutomationProperties.Name="{x:Static res:Strings.PreviewQualityTip}"
+                                      DisplayMemberPath="Label"
+                                      ItemsSource="{Binding PreviewQualities}"
+                                      SelectedValue="{Binding PreviewQuality}"
+                                      SelectedValuePath="Value"
+                                      ToolTip="{x:Static res:Strings.PreviewQualityTip}" />
+                            <ComboBox x:Name="PreviewFpsBox" Width="92" Height="24" MinHeight="0" Margin="6,0,0,0" Padding="8,0,0,0" FontSize="12"
+                                      AutomationProperties.AutomationId="PreviewFpsBox"
+                                      AutomationProperties.Name="{x:Static res:Strings.PreviewFpsTip}"
+                                      DisplayMemberPath="Label"
+                                      ItemsSource="{Binding PreviewFpsOptions}"
+                                      SelectedValue="{Binding PreviewFps}"
+                                      SelectedValuePath="Value"
+                                      ToolTip="{x:Static res:Strings.PreviewFpsTip}" />
+                        </StackPanel>
+                        <TextBlock VerticalAlignment="Top"
+                                   AutomationProperties.AutomationId="PreviewHeader"
+                                   Style="{StaticResource SectionHeader}"
+                                   Text="{x:Static res:Strings.PreviewHeader}" />
+                    </DockPanel>
+                    <Border Grid.Row="1" VerticalAlignment="Top" Style="{StaticResource PreviewFrame}">
+                        <preview:KaraokePreview HorizontalAlignment="Stretch"
+                                                VerticalAlignment="Center"
+                                                AudioLevel="{Binding PreviewAudioLevel}"
+                                                AutomationProperties.AutomationId="KaraokePreview"
+                                                AutomationProperties.Name="{x:Static res:Strings.PreviewHeader}"
+                                                BackgroundSource="{Binding PreviewBackgroundSource}"
+                                                Clock="{Binding PreviewClock}"
+                                                FramesPerSecond="{Binding PreviewFps}"
+                                                IsPlaying="{Binding IsPlaying}"
+                                                LanguageHints="{Binding ProjectLanguages}"
+                                                Lines="{Binding TimelineLines}"
+                                                LyricStyle="{Binding PreviewStyle}"
+                                                PositionMs="{Binding PlayheadMs}"
+                                                Project="{Binding PreviewProject}"
+                                                Quality="{Binding PreviewQuality}"
+                                                StyleVersion="{Binding StyleVersion}"
+                                                TimingVersion="{Binding TimingVersion}"
+                                                ToolTip="{x:Static res:Strings.PreviewHint}" />
+                    </Border>
+                </Grid>
+
+                <!-- Abajo: la reproducción y la línea de tiempo. La altura la fija el código según la de la ventana. -->
+                <Border x:Name="BottomBlock" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Height="168"
+                        AutomationProperties.AutomationId="BottomBlock"
+                        Background="{DynamicResource Bg1Brush}"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        BorderThickness="0,1,0,0">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="36" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <!-- La barra de reproducción -->
+                        <Grid Grid.Row="0" Margin="12,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Button Grid.Column="0"
+                                    Width="40" Padding="0"
+                                    VerticalAlignment="Center"
+                                    AutomationProperties.AutomationId="PlayPauseButton"
+                                    Command="{Binding TogglePlaybackCommand}"
+                                    FontFamily="{DynamicResource FontIcons}"
+                                    FontSize="14">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+                                        <Setter Property="Content" Value="&#xE768;" />
+                                        <Setter Property="ToolTip" Value="{x:Static res:Strings.Play}" />
+                                        <Setter Property="AutomationProperties.Name" Value="{x:Static res:Strings.Play}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                                                <Setter Property="Content" Value="&#xE769;" />
+                                                <Setter Property="ToolTip" Value="{x:Static res:Strings.Pause}" />
+                                                <Setter Property="AutomationProperties.Name" Value="{x:Static res:Strings.Pause}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+
+                            <TextBlock Grid.Column="1"
+                                       Margin="12,0,12,0"
+                                       VerticalAlignment="Center"
+                                       AutomationProperties.AutomationId="PlaybackTime"
+                                       Style="{StaticResource Numeric}">
+                                <Run Text="{Binding PositionText, Mode=OneWay}" /><Run Text=" / " /><Run Text="{Binding DurationText, Mode=OneWay}" />
+                            </TextBlock>
+
+                            <Slider Grid.Column="2"
+                                    Margin="0,0,16,0"
+                                    VerticalAlignment="Center"
+                                    AutomationProperties.Name="{x:Static res:Strings.PlaybackPosition}"
+                                    IsEnabled="{Binding CanSeek}"
+                                    IsMoveToPointEnabled="True"
+                                    LargeChange="5"
+                                    Maximum="{Binding DurationSeconds}"
+                                    SmallChange="1"
+                                    Thumb.DragCompleted="OnPositionDragCompleted"
+                                    Thumb.DragStarted="OnPositionDragStarted"
+                                    Value="{Binding PositionSeconds, Mode=TwoWay}" />
+
+                            <StackPanel Grid.Column="3" VerticalAlignment="Center" Orientation="Horizontal">
+                                <Button Width="32" Padding="0"
+                                        AutomationProperties.AutomationId="ZoomOutButton"
+                                        AutomationProperties.Name="{x:Static res:Strings.ZoomOut}"
+                                        Click="OnZoomOutClick"
+                                        Content="&#xE71F;"
+                                        FontFamily="{DynamicResource FontIcons}"
+                                        Style="{DynamicResource QuietButton}"
+                                        ToolTip="{x:Static res:Strings.ZoomOut}" />
+                                <Button Width="32" Margin="4,0,0,0" Padding="0"
+                                        AutomationProperties.AutomationId="ZoomInButton"
+                                        AutomationProperties.Name="{x:Static res:Strings.ZoomIn}"
+                                        Click="OnZoomInClick"
+                                        Content="&#xE8A3;"
+                                        FontFamily="{DynamicResource FontIcons}"
+                                        Style="{DynamicResource QuietButton}"
+                                        ToolTip="{x:Static res:Strings.ZoomIn}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- La línea de tiempo, con su cabecera: ahí irá la tira de la palabra elegida. -->
+                        <Border Grid.Row="1"
+                                BorderBrush="{DynamicResource BorderBrush}"
+                                BorderThickness="0,1,0,0"
+                                Style="{StaticResource TimelineFrame}"
+                                CornerRadius="0">
+                            <DockPanel>
+                                <Grid x:Name="TimelineHeaderRow" DockPanel.Dock="Top" Height="20" Margin="12,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0"
+                                               Style="{StaticResource SectionHeader}"
+                                               Text="{x:Static res:Strings.TimelineHeader}" />
+                                    <TextBlock Grid.Column="1"
+                                               Margin="12,0"
+                                               VerticalAlignment="Center"
+                                               AutomationProperties.AutomationId="TimelineHint"
+                                               Style="{StaticResource Caption}"
+                                               Text="{x:Static res:Strings.TimelineHintShort}"
+                                               TextTrimming="CharacterEllipsis"
+                                               ToolTip="{x:Static res:Strings.TimelineHint}" />
+                                    <!-- La tira de la palabra elegida: solo se ve mientras hay una palabra seleccionada en la línea de tiempo. -->
+                                    <StackPanel x:Name="SelectedWordStripHost" Grid.Column="2" Orientation="Horizontal"
+                                                AutomationProperties.AutomationId="SelectedWordStrip"
+                                                IsEnabled="{Binding IsNotSyncing}"
+                                                Visibility="{Binding HasSelectedWord, Converter={StaticResource VisibleWhenTrue}}">
+                                        <TextBlock MaxWidth="180" VerticalAlignment="Center"
+                                                   AutomationProperties.AutomationId="SelectedWordText"
+                                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                                   Style="{StaticResource Caption}"
+                                                   Text="{Binding SelectedWordText, StringFormat={x:Static res:Strings.SelectedWordFormat}}"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Margin="12,0,6,0" VerticalAlignment="Center" Style="{StaticResource Caption}"
+                                                   Text="{x:Static res:Strings.SelectedWordEffectLabel}" />
+                                        <ComboBox Width="176" Height="22" MinHeight="22" Padding="8,0" VerticalAlignment="Center" FontSize="12"
+                                                  AutomationProperties.AutomationId="SelectedWordEffectBox"
+                                                  AutomationProperties.Name="{x:Static res:Strings.SelectedWordEffectLabel}"
+                                                  DisplayMemberPath="Label"
+                                                  ItemsSource="{Binding SelectedWordEffects}"
+                                                  SelectedItem="{Binding SelectedWordEffect}" />
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid>
+                                    <timeline:TimelineControl x:Name="Timeline"
+                                                              AutomationProperties.AutomationId="Timeline"
+                                                              AutomationProperties.Name="{x:Static res:Strings.TimelineHeader}"
+                                                              DurationMs="{Binding TimelineDurationMs}"
+                                                              IsFollowing="{Binding IsPlaying}"
+                                                              IsReadOnly="{Binding IsSyncing}"
+                                                              Lines="{Binding TimelineLines}"
+                                                              PositionMs="{Binding PlayheadMs}"
+                                                              SeekRequested="OnTimelineSeekRequested"
+                                                              TimingVersion="{Binding TimingVersion}"
+                                                              SelectedWordChanged="OnTimelineSelectedWordChanged"
+                                                              TimingsEdited="OnTimelineEdited"
+                                                              Waveform="{Binding Waveform}" />
+                                    <TextBlock HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               IsHitTestVisible="False"
+                                               Style="{StaticResource SecondaryText}"
+                                               Text="{Binding TimelineEmptyText}"
+                                               Visibility="{Binding IsTimelineEmptyTextVisible, Converter={StaticResource VisibleWhenTrue}}" />
+                                </Grid>
+                            </DockPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Bienvenida: ocupa el lugar del editor hasta que se abre o se crea un proyecto. -->
+            <ScrollViewer x:Name="WelcomePanel" Grid.Column="1"
+                          AutomationProperties.AutomationId="WelcomePanel"
+                          Focusable="False"
+                          VerticalScrollBarVisibility="Auto"
+                          Visibility="{Binding IsWelcomeVisible, Converter={StaticResource VisibleWhenTrue}}">
+                <StackPanel MaxWidth="560" Margin="24,4" VerticalAlignment="Center">
+                    <Border Width="56" Height="56" Padding="11" HorizontalAlignment="Center"
+                            CornerRadius="14" Style="{StaticResource Emblem}">
+                        <ContentControl Focusable="False" IsTabStop="False" Template="{StaticResource BrandBars}" />
+                    </Border>
+                    <TextBlock Margin="0,12,0,0" HorizontalAlignment="Center"
+                               Style="{StaticResource DisplayText}"
+                               Text="{x:Static res:Strings.BrandTagline}"
+                               TextAlignment="Center" TextWrapping="Wrap" />
+                    <TextBlock Margin="0,6,0,0" HorizontalAlignment="Center"
+                               Style="{StaticResource SecondaryText}"
+                               Text="{x:Static res:Strings.WelcomeTagline}"
+                               TextAlignment="Center" />
+
+                    <!-- La primera vez: los cinco pasos, para saber qué viene antes de empezar. -->
+                    <StackPanel Margin="0,10,0,0"
+                                Visibility="{Binding GuideSeen, Converter={StaticResource VisibleWhenFalse}}">
+                        <TextBlock Margin="0,0,0,8" Style="{StaticResource SectionHeader}"
+                                   Text="{x:Static res:Strings.WelcomeGuideHeader}" />
+                        <ItemsControl x:Name="WelcomeGuideSteps"
+                                      AutomationProperties.AutomationId="WelcomeGuideSteps"
+                                      Focusable="False" IsTabStop="False"
+                                      ItemTemplate="{StaticResource GuideStepRow}"
+                                      ItemsSource="{Binding GuideSteps}" />
+                    </StackPanel>
+
+                    <StackPanel Margin="0,10,0,0" HorizontalAlignment="Center" Orientation="Horizontal">
+                        <Button x:Name="WelcomeStartButton"
+                                AutomationProperties.AutomationId="WelcomeStartButton"
+                                Command="{Binding WelcomeStartCommand}"
+                                Content="{x:Static res:Strings.WelcomeStart}"
+                                ContentTemplate="{StaticResource IconTextContent}"
+                                Style="{DynamicResource PrimaryButton}"
+                                Tag="&#xE8D6;"
+                                Visibility="{Binding GuideSeen, Converter={StaticResource VisibleWhenFalse}}" />
+                        <Button x:Name="WelcomeNewButton" Margin="8,0,0,0"
+                                AutomationProperties.AutomationId="WelcomeNewButton"
+                                Command="{Binding DismissWelcomeCommand}"
+                                Content="{x:Static res:Strings.WelcomeNew}"
+                                ContentTemplate="{StaticResource IconTextContent}"
+                                controls:Emphasis.IsPrimary="{Binding GuideSeen, Mode=OneWay}"
+                                Style="{DynamicResource SecondaryButton}"
+                                Tag="&#xE710;" />
+                        <Button x:Name="WelcomeOpenButton" Margin="8,0,0,0"
+                                AutomationProperties.AutomationId="WelcomeOpenButton"
+                                Command="{Binding OpenCommand}"
+                                Content="{x:Static res:Strings.WelcomeOpen}"
+                                ContentTemplate="{StaticResource IconTextContent}"
+                                Style="{DynamicResource SecondaryButton}"
+                                Tag="&#xE8E5;" />
+                    </StackPanel>
+
+                    <TextBlock Margin="0,14,0,6"
+                               Style="{StaticResource SectionHeader}"
+                               Text="{x:Static res:Strings.WelcomeRecentHeader}" />
+                    <ScrollViewer MaxHeight="260" VerticalScrollBarVisibility="Auto"
+                                  Visibility="{Binding HasRecentProjects, Converter={StaticResource VisibleWhenTrue}}">
+                        <ItemsControl x:Name="WelcomeRecentList"
+                                      AutomationProperties.AutomationId="WelcomeRecentList"
+                                      ItemsSource="{Binding RecentProjects}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:RecentProjectItem}">
+                                    <Button Margin="0,0,0,4"
+                                            HorizontalAlignment="Stretch"
+                                            HorizontalContentAlignment="Left"
+                                            Command="{Binding DataContext.OpenRecentCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            CommandParameter="{Binding Path}"
+                                            AutomationProperties.Name="{Binding Name}"
+                                            Style="{DynamicResource SecondaryButton}"
+                                            ToolTip="{Binding Path}">
+                                        <StackPanel>
+                                            <TextBlock FontWeight="SemiBold" Text="{Binding Name}"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Foreground="{DynamicResource TextSecondaryBrush}"
+                                                       Text="{Binding Folder}"
+                                                       TextTrimming="CharacterEllipsis" />
+                                        </StackPanel>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <TextBlock x:Name="WelcomeNoRecentsText"
+                               AutomationProperties.AutomationId="WelcomeNoRecentsText"
+                               Style="{StaticResource SecondaryText}"
+                               Text="{x:Static res:Strings.WelcomeNoRecents}"
+                               Visibility="{Binding HasRecentProjects, Converter={StaticResource VisibleWhenFalse}}" />
+
+                    <TextBlock Margin="0,10,0,0" HorizontalAlignment="Center"
+                               Style="{StaticResource Caption}"
+                               Text="{x:Static res:Strings.WelcomeDropHint}"
+                               TextAlignment="Center" TextWrapping="Wrap" />
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <Border Grid.Row="4" Padding="12,0" Style="{StaticResource StatusBar}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <!-- En una ventana estrecha el texto se recorta: la descripción emergente lo muestra entero. -->
+                <TextBlock Grid.Column="0"
+                           VerticalAlignment="Center"
+                           AutomationProperties.AutomationId="StatusText"
+                           Style="{StaticResource Caption}"
+                           Text="{Binding StatusText}"
+                           TextTrimming="CharacterEllipsis"
+                           ToolTip="{Binding StatusText}" />
+                <!-- Mientras algo de la transcripción corre, antes del contador de palabras. -->
+                <TextBlock Grid.Column="1"
+                           Margin="16,0,0,0"
+                           VerticalAlignment="Center"
+                           AutomationProperties.AutomationId="StatusTranscription"
+                           AutomationProperties.Name="{x:Static res:Strings.StatusBarTranscriptionName}"
+                           Foreground="{DynamicResource AccentTextBrush}"
+                           Style="{StaticResource Caption}"
+                           Text="{Binding Transcription.StatusBarText}"
+                           Visibility="{Binding Transcription.StatusBarText, Converter={StaticResource VisibleWhenText}}" />
+                <TextBlock Grid.Column="2"
+                           Margin="16,0,0,0"
+                           VerticalAlignment="Center"
+                           AutomationProperties.AutomationId="StatusSyncProgress"
+                           Style="{StaticResource Caption}"
+                           Text="{Binding SyncProgressText}" />
+            </Grid>
+        </Border>
+
+        <!-- Guía reabierta desde Ayuda: lo de detrás no se puede tocar. -->
+        <Grid x:Name="GuideOverlay" Grid.Row="0" Grid.RowSpan="5"
+              AutomationProperties.AutomationId="GuideOverlay"
+              Background="#80000000"
+              KeyboardNavigation.TabNavigation="Cycle"
+              Visibility="{Binding IsGuideVisible, Converter={StaticResource VisibleWhenTrue}}">
+            <!-- Fondo opaco: el de la tarjeta es translúcido y dejaría ver la ventana de detrás. -->
+            <Border MaxWidth="520" Margin="24"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Background="{DynamicResource Bg1Brush}"
+                    Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Margin="0,0,0,16" Style="{StaticResource SectionHeader}"
+                               Text="{x:Static res:Strings.GuideOverlayHeader}" />
+                    <ItemsControl Focusable="False" IsTabStop="False"
+                                  ItemTemplate="{StaticResource GuideStepRow}"
+                                  ItemsSource="{Binding GuideSteps}" />
+                    <Button x:Name="GuideCloseButton" Margin="0,8,0,0" HorizontalAlignment="Right"
+                            AutomationProperties.AutomationId="GuideCloseButton"
+                            Command="{Binding CloseGuideCommand}"
+                            Content="{x:Static res:Strings.GuideClose}"
+                            ContentTemplate="{StaticResource IconTextContent}"
+                            Style="{DynamicResource PrimaryButton}"
+                            Tag="&#xE73E;" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

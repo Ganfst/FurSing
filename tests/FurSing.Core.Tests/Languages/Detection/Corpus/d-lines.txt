@@ -1,0 +1,46 @@
+# categoria|idiomas que deberia contener (o none si lo correcto es no afirmar nada)|linea
+spanglish|es+en|Te quiero baby, mi amor, I love you so much
+spanglish|es+en|Dime que me quieres, tell me that you stay
+spanglish|es+en|Mi corazón is on fire cuando te veo
+spanglish|es+en|No me dejes solo, please don't go away
+spanglish|es+en|Bailando contigo all night long
+spanglish|es+en|Mami, you got me loco con tu mirada
+spanglish|es+en|Hoy me siento feliz, nothing can stop me now
+spanglish|es+en|Quiero verte otra vez, one more time
+spanglish|es+en|Ella baila sola and the whole room is watching
+spanglish|es+en|Tú eres mi sol, my only one
+spanglish|es+en|Vámonos de aquí, let's run away tonight
+spanglish|es+en|Cuando tú me miras I forget my name
+spanglish|es+en|La noche es nuestra, don't wake me up
+spanglish|es+en|Sin ti no puedo, I can't breathe without you
+spanglish|es+en|Dame un beso, just one little kiss
+spanglish|es+en|Oye, mi vida, come closer to me
+spanglish|es+en|Me muero por ti, I swear it's true
+spanglish|es+en|Todo el día pensando en ti, baby you know it
+spanglish|es+en|Estoy perdido en tu amor, so please be kind
+spanglish|es+en|Cada mañana te extraño, every single day
+romanised|none|Wo ai ni, ni hao ma
+romanised|none|Ni shi wo de xin, wo shi ni de ai
+romanised|none|Wo xiang ni le, ni zai na li
+romanised|none|Kimi no koe ga kikoetara, aitai yo
+romanised|none|Sayonara wa iwanai de, mata ashita
+romanised|none|Boku wa koko ni iru yo, zutto matteru
+romanised|none|Sarang hae yo, nae sarang
+romanised|none|Bogo sipeo, jebal doraoayo
+romanised|none|Neoreul saranghaeseo haengbokhae
+romanised|none|Ya tebya lyublyu, ostavaysya so mnoy
+romanised|none|Moya lyubov, ne uhodi segodnya
+romanised|none|Anta habibi, ta'al ila hena
+colloquial|es|Pa qué quieres que me quede si ya te fuiste
+colloquial|es|Tamo bien, no te preocupes por mí
+colloquial|es|Kiero verte hoy, no me dejes esperando
+colloquial|es|Ni pa ti ni pa nadie voy a cambiar
+colloquial|es|Tengo ganas de bailar toda la noche, wey
+colloquial|es|Ya no me llames, qué ganas de olvidarte
+colloquial|es|Vamo a bailar que la noche es larga
+colloquial|pt|Tô com saudade de você, vem pra cá
+colloquial|pt|Pra onde você vai, me leva junto
+colloquial|pt|Né que a gente se entende sem falar nada
+colloquial|pt|Cê não sabe o que eu passei sem você
+colloquial|pt|Bora dançar que a noite tá só começando
+colloquial|pt|Num quero mais chorar, tá tudo bem
